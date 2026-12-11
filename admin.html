@@ -77,7 +77,15 @@ async function load(){
   if(r.status===401){sessionStorage.removeItem("t");tok="";$("login").classList.remove("hide");$("app").classList.add("hide");msg("Wrong password.",1);return}
   if(!r.ok){msg(r.status===404?"The API is not deployed yet (error 404). Deploy with Git or `wrangler pages deploy`, not drag-and-drop, so the functions folder is included.":r.status===500?"Server error (500). Check that the PIXPROMPTS KV binding and ADMIN_PASSWORD are set. See CLOUDFLARE_SETUP.md.":"Server error ("+r.status+").",1);return}
   var d=await r.json();L=d.prompts;
-  if(!L){try{L=(await(await fetch("/prompts.json")).json())}catch(e){L=[]}msg("Loaded your starter prompts. Click Save on any change to publish them.")}else msg("");
+  if(!Array.isArray(L)){
+    try {
+      var seed=await(await fetch("/prompts.json",{cache:"no-store"})).json();
+      var extra=await(await fetch("/prompts-extra.json",{cache:"no-store"})).json();
+      if(!Array.isArray(seed)||!Array.isArray(extra)) throw new Error("Prompt seed data is unavailable.");
+      var seen={}; L=[]; seed.concat(extra).forEach(function(p){var k=String(p.id||p.title||"").toLowerCase();if(k&&!seen[k]){seen[k]=1;L.push(p)}});
+      msg("Loaded all "+L.length+" starter and additional prompts. Save to initialize the live library.");
+    } catch(e) { L=[]; msg("Could not load the complete prompt library. "+e.message,1); return; }
+  } else msg("");
   $("login").classList.add("hide");$("app").classList.remove("hide");draw()}
 function draw(){
   $("n").textContent=L.length;
