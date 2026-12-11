@@ -32,7 +32,7 @@ export const isAuthorized = async (request, env) => {
   }
   if (attempts >= 10) return false;
 
-  const m = /^Bearer\\s+(.+)$/i.exec(request.headers.get("authorization") || "");
+  const m = /^Bearer\s+(.+)$/i.exec(request.headers.get("authorization") || "");
   const a = await sha256(expected);
   const b = await sha256(m ? m[1] : "");
   let diff = 0;
