@@ -11,5 +11,10 @@
   "kv_namespaces": [
     { "binding": "PIXPROMPTS", "id": "65b608d36b6443eaa749341040fffd70" }
   ],
+  "previews": {
+    "kv_namespaces": [
+      { "binding": "PIXPROMPTS", "id": "88a7ce6ac4184e06b9fa1b626e396722" }
+    ]
+  },
   "observability": { "enabled": true }
 }

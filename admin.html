@@ -58,8 +58,8 @@ a{color:var(--orange-text);font-weight:600}
 </div>
 
 <div id="pane-i" class="hide">
-<section class="card"><h2>Messages (<span id="nm">0</span>)</h2><div id="msgs"><p>Loading…</p></div></section>
-<section class="card"><h2>Newsletter subscribers (<span id="ns">0</span>)</h2><div id="subs"><p>Loading…</p></div>
+<section class="card"><h2>Messages (<span id="nm">0</span>)</h2><div id="msgs"><p>Loading…</p></div><p class="r"><button id="mprev" disabled>Previous</button><button id="mnext" disabled>Next</button></p></section>
+<section class="card"><h2>Newsletter subscribers (<span id="ns">0</span>)</h2><div id="subs"><p>Loading…</p></div><p class="r"><button id="sprev" disabled>Previous</button><button id="snext" disabled>Next</button></p>
 <p class="r"><button id="csv">Download emails (CSV)</button></p></section>
 </div>
 
@@ -77,7 +77,15 @@ async function load(){
   if(r.status===401){sessionStorage.removeItem("t");tok="";$("login").classList.remove("hide");$("app").classList.add("hide");msg("Wrong password.",1);return}
   if(!r.ok){msg(r.status===404?"The API is not deployed yet (error 404). Deploy with Git or `wrangler pages deploy`, not drag-and-drop, so the functions folder is included.":r.status===500?"Server error (500). Check that the PIXPROMPTS KV binding and ADMIN_PASSWORD are set. See CLOUDFLARE_SETUP.md.":"Server error ("+r.status+").",1);return}
   var d=await r.json();L=d.prompts;
-  if(!L){try{L=(await(await fetch("/prompts.json")).json())}catch(e){L=[]}msg("Loaded your starter prompts. Click Save on any change to publish them.")}else msg("");
+  if(!Array.isArray(L)){
+    try {
+      var seed=await(await fetch("/prompts.json",{cache:"no-store"})).json();
+      var extra=await(await fetch("/prompts-extra.json",{cache:"no-store"})).json();
+      if(!Array.isArray(seed)||!Array.isArray(extra)) throw new Error("Prompt seed data is unavailable.");
+      var seen={}; L=[]; seed.concat(extra).forEach(function(p){var k=String(p.id||p.title||"").toLowerCase();if(k&&!seen[k]){seen[k]=1;L.push(p)}});
+      msg("Loaded all "+L.length+" starter and additional prompts. Save to initialize the live library.");
+    } catch(e) { L=[]; msg("Could not load the complete prompt library. "+e.message,1); return; }
+  } else msg("");
   $("login").classList.add("hide");$("app").classList.remove("hide");draw()}
 function draw(){
   $("n").textContent=L.length;
@@ -113,17 +121,34 @@ $("im").onchange=function(){
   im.src=URL.createObjectURL(f)};
 $("exp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,2)],{type:"application/json"}));a.download="pixprompts-backup.json";a.click()};
 
-/* inbox */
-function tab(which){var p=which==="p";$("pane-p").classList.toggle("hide",!p);$("pane-i").classList.toggle("hide",p);$("tp").setAttribute("aria-pressed",p);$("ti").setAttribute("aria-pressed",!p);if(!p)loadInbox()}
-$("tp").onclick=function(){tab("p")};$("ti").onclick=function(){tab("i")};
-async function inbox(type){var r=await fetch("/api/inbox?type="+type,{headers:auth()});if(!r.ok)throw new Error(r.status);return(await r.json()).items}
-async function loadInbox(){
+/* inbox: cursor-paginated to avoid loading the entire KV namespace */
+var inboxPages={messages:{cursor:null,stack:[],next:null},subscribers:{cursor:null,stack:[],next:null}};
+async function inbox(type,cursor){
+  var url="/api/inbox?type="+type+"&limit=50"+(cursor?"&cursor="+encodeURIComponent(cursor):"");
+  var r=await fetch(url,{headers:auth()});
+  if(!r.ok)throw new Error(r.status);
+  return await r.json();
+}
+async function loadInboxPage(type,cursor){
   try{
-    var m=await inbox("messages");$("nm").textContent=m.length;
-    $("msgs").innerHTML=m.map(function(x){return'<div class="msgitem"><b>'+esc(x.name)+'</b> · <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a><br><small>'+esc(fmt(x.at))+'</small><p>'+esc(x.message)+'</p></div>'}).join("")||"<p>No messages yet.</p>";
-    SUBS=await inbox("subscribers");$("ns").textContent=SUBS.length;
-    $("subs").innerHTML=SUBS.map(function(x){return'<div class="it"><span>'+esc(x.email)+'</span><small>'+esc(fmt(x.at))+'</small></div>'}).join("")||"<p>No subscribers yet.</p>";
-  }catch(e){msg("Could not load the inbox ("+e.message+").",1)}}
-$("csv").onclick=function(){var t="email,subscribed_at\n"+SUBS.map(function(s){return'"'+String(s.email).replace(/"/g,'""')+'","'+s.at+'"'}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="pixprompts-subscribers.csv";a.click()};
+    var d=await inbox(type,cursor),state=inboxPages[type],items=d.items||[];
+    state.cursor=cursor||null;state.next=d.cursor||null;
+    if(type==="messages"){
+      $("nm").textContent=items.length+(d.hasMore?"+":"");
+      $("msgs").innerHTML=items.map(function(x){return'<div class="msgitem"><b>'+esc(x.name)+'</b> · <a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a><br><small>'+esc(fmt(x.at))+'</small><p>'+esc(x.message)+'</p></div>'}).join("")||"<p>No messages on this page.</p>";
+      $("mprev").disabled=state.stack.length===0;$("mnext").disabled=!d.hasMore||!state.next;
+    }else{
+      SUBS=items;$("ns").textContent=items.length+(d.hasMore?"+":"");
+      $("subs").innerHTML=items.map(function(x){return'<div class="it"><span>'+esc(x.email)+'</span><small>'+esc(fmt(x.at))+'</small></div>'}).join("")||"<p>No subscribers on this page.</p>";
+      $("sprev").disabled=state.stack.length===0;$("snext").disabled=!d.hasMore||!state.next;
+    }
+  }catch(e){msg("Could not load "+type+" ( "+e.message+" ).",1)}
+}
+async function loadInbox(){inboxPages.messages={cursor:null,stack:[],next:null};inboxPages.subscribers={cursor:null,stack:[],next:null};await loadInboxPage("messages",null);await loadInboxPage("subscribers",null)}
+function nextInbox(type){var s=inboxPages[type];if(!s.next)return;s.stack.push(s.cursor);loadInboxPage(type,s.next)}
+function prevInbox(type){var s=inboxPages[type];if(!s.stack.length)return;var c=s.stack.pop();loadInboxPage(type,c)}
+$("mnext").onclick=function(){nextInbox("messages")};$("mprev").onclick=function(){prevInbox("messages")};
+$("snext").onclick=function(){nextInbox("subscribers")};$("sprev").onclick=function(){prevInbox("subscribers")};
+$("csv").onclick=function(){var t="email,subscribed_at\n"+SUBS.map(function(s){return'"'+String(s.email).replace(/"/g,'""')+'","'+s.at+'"'}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="pixprompts-subscribers-page.csv";a.click()};
 if(tok)load();
 </script></body></html>

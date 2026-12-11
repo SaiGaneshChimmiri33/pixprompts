@@ -15,13 +15,41 @@ const sha256 = async (text) =>
 // Compare fixed-size digests in constant time so password length/content do not leak.
 export const isAuthorized = async (request, env) => {
   const expected = env.ADMIN_PASSWORD || "";
-  if (!expected) return false; // fail closed when the secret is missing
+  if (!expected) return false;
+
+  // Short per-client lockout after repeated failed admin-password attempts.
+  const ip = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown";
+  const keyDigest = await sha256(ip);
+  const bucket = Array.from(keyDigest).slice(0, 12).map((v) => v.toString(16).padStart(2, "0")).join("");
+  const rateKey = "authfail:" + bucket;
+  const now = Date.now();
+  let attempts = 0;
+  if (env.PIXPROMPTS) {
+    try {
+      const record = await env.PIXPROMPTS.get(rateKey, "json");
+      if (record && record.until > now) attempts = Number(record.count) || 0;
+    } catch { /* Continue to reject invalid credentials if rate-limit state cannot be read. */ }
+  }
+  if (attempts >= 10) return false;
+
   const m = /^Bearer\s+(.+)$/i.exec(request.headers.get("authorization") || "");
   const a = await sha256(expected);
   const b = await sha256(m ? m[1] : "");
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
+  if (diff === 0) {
+    if (env.PIXPROMPTS) {
+      try { await env.PIXPROMPTS.delete(rateKey); } catch { /* Best-effort reset. */ }
+    }
+    return true;
+  }
+  if (env.PIXPROMPTS) {
+    try {
+      await env.PIXPROMPTS.put(rateKey, JSON.stringify({ count: attempts + 1, until: now + 15 * 60 * 1000 }), { expirationTtl: 15 * 60 });
+    } catch { /* Invalid credentials remain unauthorized. */ }
+  }
+  await new Promise((resolve) => setTimeout(resolve, 800));
+  return false;
 };
 
 // Browsers always send Origin on cross-site writes; non-browser clients still need the password.

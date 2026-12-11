@@ -290,3 +290,41 @@ footer{padding:46px 0 calc(34px + env(safe-area-inset-bottom,0px))}
 
 .catnote{margin:14px 0 0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);font-size:.88rem;line-height:1.5;color:var(--mute)}
 .catnote[hidden]{display:none}
+
+
+/* ---------- responsive polish: touch, tablet and mobile ---------- */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.copy,.chip,.burger,.btn,.keep input{min-height:44px}
+.copy{display:flex;align-items:center;justify-content:center}
+.search input{min-height:48px}
+.chips{overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+.chip{scroll-snap-align:start}
+.pcard{min-width:0;height:100%}
+.pb{min-width:0}
+.ptxt{overflow-wrap:anywhere}
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scards{grid-template-columns:repeat(3,minmax(200px,1fr))}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .lib-head{gap:20px}
+  .tools-row{min-width:0}
+  .meta-row{align-items:flex-start;gap:14px}
+  .keep{line-height:1.35}
+  .pcard{border-radius:20px}
+  .sw{height:190px}
+  .pb{padding:16px}
+  .pb h3{font-size:1.18rem}
+  .ptxt{font-size:.94rem}
+  .copy{padding:14px 20px}
+  .fcard{font-size:.78rem;padding:10px 12px}
+  .fcard.a{max-width:75%}
+  .hero h1{font-size:clamp(3rem,14vw,4.6rem)}
+  .hero-art{margin-top:22px}
+  .cta form{flex-direction:column}
+  .cta form .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
