@@ -35,7 +35,7 @@
     var src = p.image || "/img/" + slug(p.title) + ".jpg";
     return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '"><img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
       '<div class="pb"><h3>' + esc(p.title) + '</h3><p class="ptxt">' + esc(p.text) + "</p>" +
-      '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" target="_blank" rel="noopener" href="https://chatgpt.com/?q=' + encodeURIComponent(p.text + SUF) + '">Open in ChatGPT</a>' : "") + "</div>" +
+      '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" href="#" data-i="' + i + '">Open in ChatGPT</a>' : "") + "</div>" +
       '<button type="button" class="copy" data-i="' + i + '">Copy prompt</button></div></article>';
   }
   function render() {
@@ -53,11 +53,33 @@
     toast.h = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
   function copyText(t) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
-    return new Promise(function (res, rej) { try { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); document.body.removeChild(a); res(); } catch (e) { rej(e); } });
+    return Promise.resolve().then(function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(t).catch(function () { return fallbackCopy(t); });
+      }
+      return fallbackCopy(t);
+    });
+  }
+  function fallbackCopy(t) {
+    var a = document.createElement("textarea");
+    a.value = t; a.setAttribute("readonly", "");
+    a.style.position = "fixed"; a.style.left = "-9999px"; a.style.top = "0";
+    document.body.appendChild(a);
+    a.focus(); a.select(); a.setSelectionRange(0, a.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); }
+    finally { document.body.removeChild(a); }
+    return ok ? Promise.resolve() : Promise.reject(new Error("Clipboard copy was not permitted"));
   }
 
   grid.addEventListener("click", function (e) {
+    var open = e.target.closest(".open");
+    if (open) {
+      e.preventDefault();
+      var item = P[+open.dataset.i];
+      if (item) window.open("https://chatgpt.com/?q=" + encodeURIComponent(item.text + (keep.checked ? SUF : "")), "_blank", "noopener");
+      return;
+    }
     var b = e.target.closest(".copy"); if (!b) return;
     copyText(P[+b.dataset.i].text + (keep.checked ? SUF : "")).then(function () {
       b.textContent = "Copied ✓"; b.classList.add("ok"); toast();
