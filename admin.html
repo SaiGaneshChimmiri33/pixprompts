@@ -149,6 +149,6 @@ function nextInbox(type){var s=inboxPages[type];if(!s.next)return;s.stack.push(s
 function prevInbox(type){var s=inboxPages[type];if(!s.stack.length)return;var c=s.stack.pop();loadInboxPage(type,c)}
 $("mnext").onclick=function(){nextInbox("messages")};$("mprev").onclick=function(){prevInbox("messages")};
 $("snext").onclick=function(){nextInbox("subscribers")};$("sprev").onclick=function(){prevInbox("subscribers")};
-$("csv").onclick=function(){var t="email,subscribed_at\\n"+SUBS.map(function(s){return'"'+String(s.email).replace(/"/g,'""')+'","'+s.at+'"'}).join("\\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="pixprompts-subscribers-page.csv";a.click()};
+$("csv").onclick=function(){var t="email,subscribed_at\n"+SUBS.map(function(s){return'"'+String(s.email).replace(/"/g,'""')+'","'+s.at+'"'}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="pixprompts-subscribers-page.csv";a.click()};
 if(tok)load();
 </script></body></html>
