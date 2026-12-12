@@ -43,7 +43,8 @@
 
   var analyticsLoaded = false;
   function setConsent(accepted) {
-    try { window.localStorage.setItem(storageKey, accepted ? "accepted" : "rejected"); } catch (e) {}
+    choice = accepted ? "accepted" : "rejected";
+    try { window.localStorage.setItem(storageKey, choice); } catch (e) {}
     window.gtag("consent", "update", {
       analytics_storage: accepted ? "granted" : "denied",
       ad_storage: "denied",
@@ -108,8 +109,4 @@
     window.gtag("consent", "update", { analytics_storage: "denied" });
     showBanner();
   }
-  // Keep the public choice value in sync when a visitor makes a selection.
-  var originalSetConsent = setConsent;
-  banner.querySelector(".pp-accept").addEventListener("click", function () { choice = "accepted"; });
-  banner.querySelector(".pp-reject").addEventListener("click", function () { choice = "rejected"; });
 })();
