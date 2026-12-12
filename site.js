@@ -1,4 +1,4 @@
-// Shared: mobile menu + success/error banners after form posts.
+// Shared site interactions and privacy-first Google Analytics consent.
 (function () {
   var nav = document.querySelector(".nav"), btn = document.querySelector(".burger");
   if (nav && btn) {
@@ -13,18 +13,22 @@
       a.addEventListener("click", function () { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); });
     });
   }
+
   var q = new URLSearchParams(location.search);
   var key = q.get("subscribed") ? "subscribed" : q.get("sent") ? "sent" : q.get("error") ? "error" : "";
   if (key) document.querySelectorAll('[data-flash="' + key + '"]').forEach(function (el) { el.classList.add("show"); });
 })();
 
-// Google Analytics 4: load only after Cookiebot statistics consent.
+// First-party consent UI. GA4 is not requested until the visitor opts in.
 (function () {
+  "use strict";
   var measurementId = "G-LDFVJ9PDYX";
+  var storageKey = "pixprompts_analytics_consent";
+  var choice = null;
+  try { choice = window.localStorage.getItem(storageKey); } catch (e) {}
+
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-
-  // Set privacy-first defaults before the Google tag can load.
   window.gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
@@ -38,26 +42,22 @@
   window.gtag("set", "ads_data_redaction", true);
 
   var analyticsLoaded = false;
-
-  function applyConsent() {
-    if (!window.Cookiebot || !window.Cookiebot.consent) return;
-
-    var consent = window.Cookiebot.consent;
-    var statisticsAllowed = consent.statistics === true;
-    var marketingAllowed = consent.marketing === true;
-    var preferencesAllowed = consent.preferences === true;
-
+  function setConsent(accepted) {
+    try { window.localStorage.setItem(storageKey, accepted ? "accepted" : "rejected"); } catch (e) {}
     window.gtag("consent", "update", {
-      analytics_storage: statisticsAllowed ? "granted" : "denied",
-      ad_storage: marketingAllowed ? "granted" : "denied",
-      ad_user_data: marketingAllowed ? "granted" : "denied",
-      ad_personalization: marketingAllowed ? "granted" : "denied",
-      functionality_storage: preferencesAllowed ? "granted" : "denied",
-      personalization_storage: preferencesAllowed ? "granted" : "denied"
+      analytics_storage: accepted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      functionality_storage: "denied",
+      personalization_storage: "denied"
     });
+    if (accepted) loadAnalytics();
+    hideBanner();
+  }
 
-    if (!statisticsAllowed || analyticsLoaded) return;
-
+  function loadAnalytics() {
+    if (analyticsLoaded) return;
     analyticsLoaded = true;
     var script = document.createElement("script");
     script.async = true;
@@ -69,13 +69,47 @@
         allow_ad_personalization_signals: false
       });
     };
+    script.onerror = function () { analyticsLoaded = false; };
     document.head.appendChild(script);
   }
 
-  window.addEventListener("CookiebotOnConsentReady", applyConsent, false);
-  window.addEventListener("CookiebotOnAccept", applyConsent, false);
-  window.addEventListener("CookiebotOnDecline", applyConsent, false);
+  var style = document.createElement("style");
+  style.textContent = [
+    "#pp-consent{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:0 auto;padding:20px 22px;background:#fff;border:1px solid #e7e0d8;border-radius:16px;box-shadow:0 12px 44px rgba(20,16,12,.2);color:#171513;font:14px/1.55 Inter,Arial,sans-serif}",
+    "#pp-consent[hidden]{display:none}#pp-consent p{margin:0 0 14px}#pp-consent a{color:#a43d12;text-decoration:underline}",
+    "#pp-consent .pp-actions{display:flex;gap:10px;flex-wrap:wrap}#pp-consent button{border:1px solid #171513;border-radius:999px;padding:10px 16px;font:600 13px Inter,Arial,sans-serif;cursor:pointer}",
+    "#pp-consent .pp-accept{background:#171513;color:#fff}#pp-consent .pp-reject{background:#fff;color:#171513}",
+    "@media(max-width:480px){#pp-consent{left:10px;right:10px;bottom:10px;padding:16px}#pp-consent .pp-actions button{flex:1}}"
+  ].join("");
+  document.head.appendChild(style);
 
-  // Handle returning visitors if Cookiebot finished before this deferred file ran.
-  if (window.Cookiebot && window.Cookiebot.hasResponse) applyConsent();
+  var banner = document.createElement("section");
+  banner.id = "pp-consent";
+  banner.setAttribute("role", "dialog");
+  banner.setAttribute("aria-label", "Privacy and analytics choices");
+  banner.setAttribute("aria-live", "polite");
+  banner.hidden = true;
+  banner.innerHTML = '<p><strong>Your privacy matters.</strong> PixPrompts uses optional Google Analytics to understand how the site is used. Analytics stays off unless you choose to allow it. You can change your choice at any time. <a href="/privacy">Privacy policy</a>.</p><div class="pp-actions"><button type="button" class="pp-accept">Accept analytics</button><button type="button" class="pp-reject">Reject optional analytics</button></div>';
+  document.body.appendChild(banner);
+
+  function hideBanner() { banner.hidden = true; }
+  function showBanner() { banner.hidden = false; }
+  banner.querySelector(".pp-accept").addEventListener("click", function () { setConsent(true); });
+  banner.querySelector(".pp-reject").addEventListener("click", function () { setConsent(false); });
+  window.PixPromptsConsent = {
+    open: function () { showBanner(); },
+    getChoice: function () { return choice; }
+  };
+
+  if (choice === "accepted") {
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    loadAnalytics();
+  } else {
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+    showBanner();
+  }
+  // Keep the public choice value in sync when a visitor makes a selection.
+  var originalSetConsent = setConsent;
+  banner.querySelector(".pp-accept").addEventListener("click", function () { choice = "accepted"; });
+  banner.querySelector(".pp-reject").addEventListener("click", function () { choice = "rejected"; });
 })();
