@@ -36,7 +36,7 @@
 <h2>Send a message</h2>
 
 <p class="flash ok" data-flash="sent" role="status">Thanks! Your message was sent. We will reply soon.</p>
-<p class="flash err" data-flash="error" role="alert">Please fill in your name, a valid email and a message, then try again.</p>
+<p class="flash err" data-flash="error" role="alert">We couldn’t send your message. Check the details and try again later.</p>
 <form class="form" method="post" action="/api/contact">
 <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="field"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required maxlength="100"></div>
