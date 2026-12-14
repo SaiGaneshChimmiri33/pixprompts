@@ -405,3 +405,21 @@ body{line-height:1.6}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* ---------- PixPrompts model gallery: 4 / 3 / 2 responsive cards ---------- */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.sw{height:auto;aspect-ratio:4/5;min-height:0;padding:12px}
+.sw .pi{object-position:center 28%;transition:transform .35s ease}
+@media(hover:hover){.pcard:hover .sw .pi{transform:scale(1.035)}}
+.sw .tag{font-size:.68rem;padding:5px 9px;max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw i{font-size:1.8rem;right:10px;top:9px}
+.pb{padding:14px;gap:10px}
+.pb h3{font-size:1.02rem;line-height:1.25}
+.ptxt{font-size:.84rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;padding:10px 11px}
+.prow{font-size:.75rem;gap:7px}
+.open{font-size:.75rem}
+.copy{font-size:.88rem;min-height:44px;padding:11px 12px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pb{padding:12px}.pb h3{font-size:.96rem}.ptxt{font-size:.8rem;-webkit-line-clamp:4}.prow{align-items:flex-start;flex-direction:column;gap:4px}.copy{font-size:.84rem}}
+@media(max-width:360px){.wrap{width:calc(100% - 24px)}.grid{gap:9px}.pb{padding:10px}.sw .tag{font-size:.62rem}.pb h3{font-size:.9rem}.ptxt{font-size:.76rem;padding:8px}.copy{font-size:.8rem;padding:10px 6px}}
