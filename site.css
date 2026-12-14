@@ -405,3 +405,48 @@ body{line-height:1.6}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* ---------- PixPrompts model gallery: 4 / 3 / 2 responsive cards ---------- */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.sw{height:auto;aspect-ratio:4/5;min-height:0;padding:12px}
+.sw .pi{object-position:center 28%;transition:transform .35s ease}
+@media(hover:hover){.pcard:hover .sw .pi{transform:scale(1.035)}}
+.sw .tag{font-size:.68rem;padding:5px 9px;max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw i{font-size:1.8rem;right:10px;top:9px}
+.pb{padding:14px;gap:10px}
+.pb h3{font-size:1.02rem;line-height:1.25}
+.ptxt{font-size:.84rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;padding:10px 11px}
+.prow{font-size:.75rem;gap:7px}
+.open{font-size:.75rem}
+.copy{font-size:.88rem;min-height:44px;padding:11px 12px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pb{padding:12px}.pb h3{font-size:.96rem}.ptxt{font-size:.8rem;-webkit-line-clamp:4}.prow{align-items:flex-start;flex-direction:column;gap:4px}.copy{font-size:.84rem}}
+@media(max-width:360px){.wrap{width:calc(100% - 24px)}.grid{gap:9px}.pb{padding:10px}.sw .tag{font-size:.62rem}.pb h3{font-size:.9rem}.ptxt{font-size:.76rem;padding:8px}.copy{font-size:.8rem;padding:10px 6px}}
+
+
+/* Featured, favourites and full-prompt detail actions */
+.card-title-row{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.card-title-row h3{flex:1;min-width:0}
+.favorite{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center;margin-top:-6px}
+.favorite.is-favorite{color:var(--orange-btn);border-color:rgba(217,75,27,.35);background:rgba(217,75,27,.08)}
+.featured-tag{position:absolute;z-index:3;top:12px;left:12px;background:var(--orange-btn);color:#fff;font-size:.7rem;font-weight:700;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.card-actions{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px;align-items:center}
+.card-actions .copy{width:100%}
+.view-prompt{min-height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 .82rem var(--font);padding:10px 12px;cursor:pointer}
+.view-prompt:hover{border-color:var(--orange-btn);color:var(--orange-text)}
+.fav-toggle{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 .82rem var(--font);padding:9px 14px;cursor:pointer;white-space:nowrap}
+.fav-toggle[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.library-actions{display:flex;align-items:center;gap:16px}
+.prompt-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card);color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.prompt-dialog::backdrop{background:rgba(16,14,12,.58);backdrop-filter:blur(3px)}
+.prompt-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.prompt-dialog-head .eyebrow{margin:0 0 8px}
+.prompt-dialog-head h2{font-size:1.45rem;line-height:1.15;margin:0;letter-spacing:-.03em}
+.dialog-close{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:1.5rem;cursor:pointer}
+.dialog-category{font-size:.82rem;color:var(--mute);margin:14px 0}
+.dialog-copy{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper-2);border-radius:14px;padding:18px;line-height:1.65;max-height:48vh;overflow:auto}
+.dialog-actions{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.dialog-actions .btn{min-height:44px}
+@media(max-width:760px){.card-actions{grid-template-columns:1fr}.view-prompt,.card-actions .copy{min-height:42px}.fav-toggle{font-size:.76rem;padding:8px 11px}.library-actions{gap:9px}}
+@media(max-width:420px){.prompt-dialog{padding:18px}.dialog-actions{grid-template-columns:1fr}.dialog-actions .btn{width:100%}.library-actions{flex-wrap:wrap;justify-content:flex-end}}
