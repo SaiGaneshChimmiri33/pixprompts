@@ -67,3 +67,13 @@ Reviewed the recursive repository tree and the homepage, prompt data, frontend J
 
 ## Not verified
 - Live production rendering, broken links at runtime, browser console/network errors, mobile overflow, Core Web Vitals, API/KV bindings, deployment logs, AdSense approval, real ad delivery, Search Console indexing, and actual security posture of Cloudflare account settings.
+
+
+## Phase 4 — consent ordering and mobile gallery
+- Added synchronous Google Consent Mode defaults to all 19 static HTML/template files that load the AdSense script. Defaults are now established in the document head before the asynchronous AdSense tag is encountered. The defaults remain denied for ad storage, ad user data, ad personalization, and analytics; this change does not grant ad consent or turn on personalized advertising.
+- Kept the existing publisher ID unchanged. The existing ads.txt record and homepage AdSense client ID use the same publisher number; this validates repository consistency only, not account ownership or AdSense approval.
+- Updated the mobile gallery to retain two columns down to 360px, with a single-column fallback below 360px.
+- Fixed the validation script so all accumulated checks are evaluated before exit. It now verifies consent-default ordering on every root HTML file containing the AdSense tag, ads.txt/client-ID consistency, mobile grid rules, prompt JSON, local image references, alt text, and copy fallback code.
+- The ZIP README explicitly says it contains 12 small existing sprite crops and four new demo portraits, not a unique image for each prompt. Therefore, the 35 additional cards without suitable source images remain without fabricated or unrelated photos.
+- Google documentation says a Google-certified TCF CMP is required for personalized ads to users in the EEA, UK and Switzerland. The current site banner only manages analytics consent; any CMP setup for advertising must be configured through AdSense Privacy & messaging or another certified CMP based on actual visitor regions.
+- Live site inspection and real Android/browser testing remain outstanding because the public site could not be fetched in this environment. No deployment or AdSense account settings were changed.
