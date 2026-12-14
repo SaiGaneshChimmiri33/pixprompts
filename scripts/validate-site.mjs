@@ -58,3 +58,18 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`PixPrompts validation passed: ${promptCount} prompts checked, ${imageCount} local image references verified.`);
+
+const styles = fs.readFileSync("site.css", "utf8");
+if (!/@media\s*\(max-width:\s*560px\)[\s\S]*?\.grid\s*\{[^}]*repeat\(2,minmax\(0,1fr\)\)/.test(styles)) {
+  errors.push("Mobile gallery should use two columns at widths up to 560px.");
+}
+if (!/@media\s*\(max-width:\s*359px\)[\s\S]*?\.grid\s*\{[^}]*minmax\(0,1fr\)/.test(styles)) {
+  errors.push("Very narrow screens should fall back to one gallery column.");
+}
+const app = fs.readFileSync("app.js", "utf8");
+if (!app.includes("navigator.clipboard") || !app.includes('document.execCommand("copy")')) {
+  errors.push("Copy Prompt must retain both Clipboard API and legacy fallback paths.");
+}
+if (!homepage.includes('id="toast" role="status"')) {
+  errors.push("Copy feedback should be announced through a status region.");
+}
