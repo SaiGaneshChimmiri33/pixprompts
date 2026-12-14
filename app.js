@@ -2,7 +2,7 @@
 // page (#seed), then swaps in the live list from /api/prompts when it exists.
 (function () {
   var SUF = " Keep my face, features and the photo's original details unchanged. Aim for a natural, recognisable result; AI tools may still change some details.";
-  var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "IPL Teams": "🏏", "Political Parties": "🗳️", "Andhra Pradesh Parties": "🗳️", "Cricket Moments": "🏆" };
+  var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "IPL Teams": "🏏", "Political Parties": "🗳️", "Andhra Pradesh Parties": "🗳️", "Cricket Moments": "🏆", "Male Models": "👨", "Female Models": "👩", "Couple Prompts": "💞" };
   var grid = document.getElementById("grid"), chips = document.getElementById("chips"), count = document.getElementById("count");
   var input = document.getElementById("q"), keep = document.getElementById("keepface");
   if (!grid) return;
