@@ -533,126 +533,159 @@
     "published": true
   },
   {
-    "id": "x-model-m-01",
-    "title": "Confident garden portrait",
-    "category": "Male Models",
+    "id": "showcase-cinematic-portrait",
+    "title": "Cinematic Portrait",
+    "category": "Cinematic",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#83B56A",
-      "#E9CBA5"
+      "#F7C99E",
+      "#E7A46E"
     ],
-    "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a polished, photorealistic full-frame portrait of a stylish young man standing confidently in a lush garden. Use a relaxed natural pose, smart black shirt, soft daylight, leafy bokeh and a flattering eye-level camera angle. Keep the entire head and upper body naturally inside the frame, with realistic hands, skin texture and proportions. No collage, no split image, no text.",
-    "featured": true
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Create a cinematic portrait of the person in my uploaded photo with natural directional lighting, shallow depth of field, and a warm, professional look. Use a softly blurred outdoor background, realistic skin texture, and natural proportions. Preserve the person's identity and expression.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
+        "label": "♂ Male Example",
+        "alt": "Male portrait example for cinematic portrait"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+        "label": "♀ Female Example",
+        "alt": "Female portrait example for cinematic portrait"
+      }
+    ]
   },
   {
-    "id": "x-model-m-02",
-    "title": "Casual outdoor sitting",
-    "category": "Male Models",
+    "id": "showcase-traditional-indian",
+    "title": "Traditional Indian",
+    "category": "Portraits",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#B9C9D0",
-      "#E7D4B9"
+      "#F4C48C",
+      "#E7A46E"
     ],
-    "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a photorealistic editorial portrait of one young man sitting casually on a simple outdoor bench, wearing a clean white shirt and dark trousers. Capture a thoughtful relaxed expression, natural side light, soft greenery in the background and a three-quarter camera angle. Show one complete person with comfortable framing; keep face, hands and outfit natural. No collage or extra people."
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Create a traditional Indian portrait of the person in my uploaded photo, with elegant ethnic wear, tasteful jewellery, a graceful pose, and a vibrant cultural background. Use warm natural light and rich festive colours while preserving the person's identity and natural facial details.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
+        "label": "♂ Male Example",
+        "alt": "Male portrait example for traditional Indian style"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85",
+        "label": "♀ Female Example",
+        "alt": "Female portrait example in blue traditional attire"
+      }
+    ]
   },
   {
-    "id": "x-model-m-03",
-    "title": "Classic black outfit",
-    "category": "Male Models",
+    "id": "showcase-couple-photography",
+    "title": "Couple Photography",
+    "category": "Couples",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#263238",
-      "#A8B7A2"
+      "#F4C48C",
+      "#D7B18F"
     ],
-    "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a premium fashion portrait of one young South Asian man in a fitted black shirt, standing with arms loosely crossed. Use a clean garden background, subtle depth of field, soft natural light and a confident approachable expression. Keep the full head, shoulders and arms comfortably in frame, with realistic hands and fabric. One person only; no collage or text."
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Create a romantic couple photograph using the people in my reference photo. Capture a natural candid moment, warm expressions, coordinated outfits, and a beautiful outdoor background at golden hour. Show both people together in one complete image, with natural proportions and unobstructed faces.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85",
+        "label": "♡ Couple Example",
+        "alt": "Couple portrait example in warm outdoor light"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=85",
+        "label": "♡ Couple Example",
+        "alt": "Second couple portrait example"
+      }
+    ]
   },
   {
-    "id": "x-model-m-04",
-    "title": "Smart casual street style",
-    "category": "Male Models",
+    "id": "showcase-festival-celebrations",
+    "title": "Festival Celebrations",
+    "category": "Festival",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#9AA8B5",
-      "#D8C5A8"
+      "#F6C56F",
+      "#E98C37"
     ],
-    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a high-end street-style portrait of one fashionable young man wearing a dark green overshirt over a plain tee, standing outdoors with a softly blurred urban garden background. Use a natural candid pose, gentle daylight, realistic skin texture and a slightly off-centre composition. Keep the whole head and torso naturally framed. No other people, no collage, no text."
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Create a joyful Indian festival portrait of the person in my uploaded photo. Include elegant traditional clothing, glowing festive lights, warm golden tones, and a lively celebratory atmosphere. Keep the person's face, hands, outfit details, and proportions natural and realistic.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85",
+        "label": "♂ Male Example",
+        "alt": "Male portrait example for festive style"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85",
+        "label": "♀ Female Example",
+        "alt": "Female portrait example for festive style"
+      }
+    ]
   },
   {
-    "id": "x-model-f-01",
-    "title": "Elegant purple traditional look",
-    "category": "Female Models",
+    "id": "showcase-professional-headshots",
+    "title": "Professional Headshots",
+    "category": "Professional",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#8A3CA6",
-      "#EAC6D9"
+      "#D6DCE2",
+      "#B7C6D0"
     ],
-    "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a graceful photorealistic portrait of one young South Asian woman wearing an elegant purple traditional outfit with delicate embroidery and matching dupatta. Pose her naturally in a flowering garden, with a gentle smile, soft daylight and a blurred floral background. Frame her head and upper body fully, with natural hands, jewellery and realistic fabric. One woman only; no collage or text.",
-    "featured": true
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Create a polished professional headshot of the person in my uploaded photo. Use a clean neutral background, modern business attire, flattering soft studio lighting, and a confident approachable expression. Keep facial identity, realistic skin texture, and natural proportions accurate.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85",
+        "label": "♂ Male Example",
+        "alt": "Male professional portrait example"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85",
+        "label": "♀ Female Example",
+        "alt": "Female professional portrait example"
+      }
+    ]
   },
   {
-    "id": "x-model-f-02",
-    "title": "Graceful blue saree pose",
-    "category": "Female Models",
+    "id": "showcase-artistic-illustrations",
+    "title": "Artistic Illustrations",
+    "category": "Art styles",
     "tools": "ChatGPT, Gemini",
     "colors": [
-      "#315D9A",
-      "#E9D9B8"
+      "#E5C5D7",
+      "#A7C6D8"
     ],
-    "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a full-frame editorial portrait of one young South Asian woman in a graceful royal-blue saree with tasteful jewellery. Give her a relaxed standing pose, a warm natural expression and a softly lit garden setting. Use a flattering three-quarter camera angle, gentle background blur and realistic skin and textile detail. Keep her complete face and hands naturally framed. No paired people or collage."
-  },
-  {
-    "id": "x-model-f-03",
-    "title": "Joyful floral portrait",
-    "category": "Female Models",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#E8A9B7",
-      "#8BBF85"
-    ],
-    "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a bright, joyful portrait of one young woman outdoors among soft pink flowers and fresh greenery. Style her in a tasteful pastel outfit, with a candid smile and one hand gently touching her hair. Use natural golden daylight, a shallow depth of field and a clean vertical composition. Show one complete subject with face and hands unobstructed. No collage, no extra people, no text."
-  },
-  {
-    "id": "x-model-f-04",
-    "title": "Modern pink fashion look",
-    "category": "Female Models",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D98BA6",
-      "#E8D8C9"
-    ],
-    "image": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a sophisticated fashion portrait of one young woman wearing a modern rose-pink outfit. Use a relaxed confident pose, soft natural light, a neutral outdoor background and subtle cinematic colour grading. Keep the full head, shoulders and outfit details naturally inside the frame, with realistic hands and skin texture. One person only; no collage or text."
-  },
-  {
-    "id": "x-model-c-01",
-    "title": "Couple golden-hour walk",
-    "category": "Couple Prompts",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#E9B66B",
-      "#A76B52"
-    ],
-    "image": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85",
-    "text": "Create one complete photorealistic image of a couple walking together through a garden at golden hour. Show both people fully and naturally in the same scene, with relaxed expressions, coordinated casual outfits and warm sunlight. Keep both faces, hands and bodies unobstructed and proportionate. Use a cinematic vertical composition. This is a couple image, not a collage or split layout.",
-    "featured": true
-  },
-  {
-    "id": "x-model-c-02",
-    "title": "Couple candid portrait",
-    "category": "Couple Prompts",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D6B6A0",
-      "#809C8A"
-    ],
-    "image": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a single natural lifestyle photograph of a couple standing close together outdoors, sharing a genuine candid smile. Use elegant everyday outfits, soft late-afternoon light and a softly blurred green background. Include both people completely in a balanced composition, with natural hands, faces and body proportions. One shared image only; no collage, no split panels, no text."
+    "layout": "showcase",
+    "featured": true,
+    "summary": "Two stunning examples · One powerful prompt",
+    "text": "Transform the person in my uploaded photo into an expressive watercolor-style illustration. Use delicate brush strokes, artistic colour washes, a textured paper feel, and a creative background. Retain recognisable facial features and the original pose while making the result painterly.",
+    "exampleImages": [
+      {
+        "src": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85",
+        "label": "♂ Male Example",
+        "alt": "Male portrait reference for artistic illustration"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85",
+        "label": "♀ Female Example",
+        "alt": "Female portrait reference for artistic illustration"
+      }
+    ]
   }
 ]
