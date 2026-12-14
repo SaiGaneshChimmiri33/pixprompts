@@ -44,10 +44,12 @@
   function card(p, i) {
     if (p.layout === "showcase" && p.exampleImages.length >= 2) {
       var samples = p.exampleImages.slice(0, 2).map(function (sample) {
-        return '<div class="showcase-example"><img src="' + esc(sample.src) + '" alt="' + esc(sample.alt || (p.title + " example")) + '" loading="lazy"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
+        var col = Math.max(0, Math.min(5, Number(sample.spriteCol) || 0));
+        var row = Number(sample.spriteRow) === 1 ? 1 : 0;
+        return '<div class="showcase-example" role="img" aria-label="' + esc(sample.alt || (p.title + " example")) + '" style="background-position:' + (col * 20) + '% ' + (row * 100) + '%"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
       }).join("");
       return '<article class="pcard showcase-card"><div class="showcase-pair">' + samples + '</div>' +
-        '<div class="showcase-body"><div class="showcase-heading"><span class="showcase-sparkle" aria-hidden="true">✦</span><h3>' + esc(p.title) + '</h3><span class="showcase-ai">✦ AI Generated</span></div>' +
+        '<div class="showcase-body"><div class="showcase-heading"><span class="showcase-sparkle" aria-hidden="true">✦</span><h3>' + esc(p.title) + '</h3></div>' +
         '<p class="showcase-subtitle">' + esc(p.summary || "Two stunning examples · One powerful prompt") + '</p>' +
         '<p class="showcase-prompt">' + esc(p.text) + '</p>' +
         '<button type="button" class="copy showcase-copy" data-i="' + i + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy Prompt</button></div></article>';

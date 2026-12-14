@@ -483,3 +483,7 @@ body{line-height:1.6}
 .showcase-brandbar>p{margin:0;text-align:center;color:#30251D;font-family:Georgia,serif;font-size:clamp(1rem,2vw,1.45rem);font-style:italic;line-height:1.2}
 .showcase-brand-note{justify-self:end;padding:10px 14px;border-radius:999px;background:#F9DFC0;color:#74451F;font-size:.7rem;font-weight:800;letter-spacing:.07em;white-space:nowrap}
 @media(max-width:700px){.showcase-brandbar{grid-template-columns:auto 1fr;gap:10px 14px;padding:10px 12px}.showcase-brand img{width:46px;height:46px}.showcase-brandbar>p{grid-column:1/-1;grid-row:2;text-align:left;padding-left:4px}.showcase-brand-note{font-size:.62rem;padding:8px 10px}}
+
+/* Reference portraits supplied by the site owner; each card selects its own male/female sprite tile. */
+.showcase-example{background-image:url('/assets/indian-models-sprite.jpg');background-size:600% 200%;background-repeat:no-repeat}
+.showcase-ai{display:none!important}
