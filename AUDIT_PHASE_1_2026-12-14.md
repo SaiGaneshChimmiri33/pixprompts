@@ -21,12 +21,13 @@ Reviewed the recursive repository tree and the homepage, prompt data, frontend J
 1. **42 standard prompt cards have no assigned image.** In the homepage seed, 5 of 16 records have neither image nor imageSpriteIndex. In prompts-extra.json, 37 of 47 non-showcase records have neither. Six showcase cards have two sprite coordinates each, and the remaining 15 standard records use sprite indices. This explains why many cards render as gradient placeholders. The 4 standalone generated demo photos in assets/ are not referenced by prompt data. The 12 separate male/female portrait crops are present in assets/ but are not assigned directly to the standard prompt records.
 2. **Static no-JavaScript fallback contains 16 stale /img/*.jpg references.** The current repository tree has no /img directory. app.js replaces the initial grid after JavaScript executes, so this is specifically a fallback/initial markup problem; it should not be confused with the runtime data mapping issue in finding 1.
 3. **Public contact and newsletter endpoints have no explicit rate limit.** api-contact.js and api-subscribe.js validate basic fields and use a honeypot, but do not limit repeated submissions. Contact messages are stored for 180 days; newsletter addresses have no expiry configured. Recommend abuse controls and a documented retention/deletion approach before scaling.
-4. **Ad consent needs a regional compliance review.** The homepage loads the AdSense library, and ads.txt contains a publisher record. site.js consent controls GA4 analytics only. privacy.html itself notes that this banner is not a substitute for a Google-certified CMP where Google requires one (EEA, UK, Switzerland). Confirm AdSense Privacy & messaging/CMP configuration for the actual audience before serving personalized ads in those regions. Source presence does not prove AdSense approval or serving status.
+4. **Dynamic blog posts request a missing script.** post-template.html loads `/layout.js`, but no `layout.js` exists in the current repository tree. This produces a failed asset request on server-rendered blog posts. The template also uses `/site.css?v=5`, while the homepage uses `?v=6` and blog index uses `?v=3`; review cache-busting versions to avoid stale, inconsistent CSS.
+5. **Ad consent needs a regional compliance review.** The homepage loads the AdSense library, and ads.txt contains a publisher record. site.js consent controls GA4 analytics only. privacy.html itself notes that this banner is not a substitute for a Google-certified CMP where Google requires one (EEA, UK, Switzerland). Confirm AdSense Privacy & messaging/CMP configuration for the actual audience before serving personalized ads in those regions. Source presence does not prove AdSense approval or serving status.
 
 ### Medium
-5. **Security headers are incomplete.** _headers includes nosniff, SAMEORIGIN, Referrer-Policy, and a restrictive Permissions-Policy, but no Content-Security-Policy or Strict-Transport-Security. Any CSP should be introduced only after inventorying inline scripts/styles and required Google/AdSense endpoints; test in report-only mode first.
-6. **No automated QA/build pipeline is visible.** No package manifest, test scripts, lint config, or GitHub Actions workflow appeared in the repository tree. Add lightweight validation for JSON, HTML references, JavaScript syntax, prompt/image consistency, and deployment smoke tests.
-7. **Sitemap freshness should be reviewed.** Most static sitemap entries use 2026-11-28 and one uses 2026-12-12. Refresh lastmod only when the corresponding page content actually changes; do not update dates mechanically.
+6. **Security headers are incomplete.** _headers includes nosniff, SAMEORIGIN, Referrer-Policy, and a restrictive Permissions-Policy, but no Content-Security-Policy or Strict-Transport-Security. Any CSP should be introduced only after inventorying inline scripts/styles and required Google/AdSense endpoints; test in report-only mode first.
+7. **No automated QA/build pipeline is visible.** No package manifest, test scripts, lint config, or GitHub Actions workflow appeared in the repository tree. Add lightweight validation for JSON, HTML references, JavaScript syntax, prompt/image consistency, and deployment smoke tests.
+8. **Sitemap freshness should be reviewed.** Most static sitemap entries use 2026-11-28 and one uses 2026-12-12. Refresh lastmod only when the corresponding page content actually changes; do not update dates mechanically.
 
 ### Positive controls observed
 - robots.txt points to sitemap.xml and disallows admin routes.
@@ -41,10 +42,11 @@ Reviewed the recursive repository tree and the homepage, prompt data, frontend J
 ## Recommended repair order
 1. Fix prompt-to-image mapping first: use only relevant available assets, give each applicable card a correct alt label, preserve separate male/female portraits for showcase cards, and keep gradient placeholders only where the pack has no suitable image (e.g. food, pet, product, political/team-specific imagery).
 2. Remove/replace stale /img references in the homepage fallback markup and confirm no other missing local asset paths.
-3. Add basic anti-abuse/rate-limiting to contact and newsletter endpoints, plus a clear retention/deletion policy for newsletter data.
-4. Review AdSense Privacy & messaging/CMP requirements for visitor regions; do not alter the publisher record or add ad code without the owner's actual account configuration.
-5. Introduce security-header hardening cautiously, then add automated static checks and deployment smoke tests.
-6. Refresh sitemap lastmod only for pages actually changed.
+3. Remove the missing `/layout.js` request or restore the intended file after confirming its original purpose; align CSS cache versions after visual testing.
+4. Add basic anti-abuse/rate-limiting to contact and newsletter endpoints, plus a clear retention/deletion policy for newsletter data.
+5. Review AdSense Privacy & messaging/CMP requirements for visitor regions; do not alter the publisher record or add ad code without the owner's actual account configuration.
+6. Introduce security-header hardening cautiously, then add automated static checks and deployment smoke tests.
+7. Refresh sitemap lastmod only for pages actually changed.
 
 ## Not verified
 - Live production rendering, broken links at runtime, browser console/network errors, mobile overflow, Core Web Vitals, API/KV bindings, deployment logs, AdSense approval, real ad delivery, Search Console indexing, and actual security posture of Cloudflare account settings.
