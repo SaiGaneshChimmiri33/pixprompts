@@ -471,3 +471,15 @@ body{line-height:1.6}
 .showcase-copy svg{flex:none}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.showcase-pair{gap:6px;padding:6px 6px 0}.showcase-example{aspect-ratio:.68}.showcase-body{padding:13px;gap:8px}.showcase-heading h3{font-size:1.1rem}.showcase-ai{font-size:.68rem}.showcase-prompt{font-size:.87rem;min-height:0;padding:13px}.showcase-copy{min-height:48px;font-size:1rem}}
+
+
+/* Reference header strip for the PixPrompts prompt showcase */
+.showcase-brandbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;margin:0 0 28px;padding:12px 16px;border-radius:22px;background:linear-gradient(105deg,#FFF2E4 0%,#FFF9F1 52%,#FCEBD8 100%);border:1px solid rgba(197,119,55,.12)}
+.showcase-brand{display:flex;align-items:center;gap:10px;color:#171512;text-decoration:none;min-width:0}
+.showcase-brand img{width:58px;height:58px;object-fit:contain}
+.showcase-brand span{display:grid;line-height:1.05}
+.showcase-brand strong{font-size:clamp(1.25rem,2vw,1.8rem);font-weight:850;letter-spacing:-.055em}
+.showcase-brand small{margin-top:5px;color:#766D64;font-size:.78rem;font-weight:550;letter-spacing:.01em}
+.showcase-brandbar>p{margin:0;text-align:center;color:#30251D;font-family:Georgia,serif;font-size:clamp(1rem,2vw,1.45rem);font-style:italic;line-height:1.2}
+.showcase-brand-note{justify-self:end;padding:10px 14px;border-radius:999px;background:#F9DFC0;color:#74451F;font-size:.7rem;font-weight:800;letter-spacing:.07em;white-space:nowrap}
+@media(max-width:700px){.showcase-brandbar{grid-template-columns:auto 1fr;gap:10px 14px;padding:10px 12px}.showcase-brand img{width:46px;height:46px}.showcase-brandbar>p{grid-column:1/-1;grid-row:2;text-align:left;padding-left:4px}.showcase-brand-note{font-size:.62rem;padding:8px 10px}}
