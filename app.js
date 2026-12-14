@@ -7,8 +7,18 @@
   var input = document.getElementById("q"), keep = document.getElementById("keepface");
   if (!grid) return;
 
-  var P = [], cats = ["All"], cur = "All", q = "";
-  function norm(x) { return { title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "" }; }
+  var P = [], cats = ["All"], cur = "All", q = "", favoritesOnly = false;
+  var favoriteKey = "pixprompts-favorites-v1", favorites = {};
+  try { favorites = JSON.parse(localStorage.getItem(favoriteKey) || "{}") || {}; } catch (e) { favorites = {}; }
+  function saveFavorites() { try { localStorage.setItem(favoriteKey, JSON.stringify(favorites)); } catch (e) {} }
+  function isFavorite(p) { return !!favorites[p.id || slug(p.title)]; }
+  var modal = document.createElement("dialog");
+  modal.className = "prompt-dialog";
+  modal.setAttribute("aria-labelledby", "prompt-dialog-title");
+  modal.innerHTML = '<div class="prompt-dialog-head"><div><p class="eyebrow">Full prompt</p><h2 id="prompt-dialog-title"></h2></div><button type="button" class="dialog-close" aria-label="Close prompt">×</button></div><p class="dialog-category"></p><div class="dialog-copy"></div><div class="dialog-actions"><button type="button" class="copy dialog-copy-btn">Copy prompt</button><button type="button" class="btn btn-line dialog-close-btn">Close</button></div>';
+  document.body.appendChild(modal);
+  var activePrompt = null;
+  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "", featured: !!x.featured }; }
   try { P = JSON.parse(document.getElementById("seed").textContent).map(norm); } catch (e) { P = []; }
   var BASE = P.slice(), EX = [];
   var NOTES = {
@@ -33,20 +43,23 @@
   }
   function card(p, i) {
     var src = p.image || "/img/" + slug(p.title) + ".jpg";
-    return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '"><img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
-      '<div class="pb"><h3>' + esc(p.title) + '</h3><p class="ptxt">' + esc(p.text) + "</p>" +
+    return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '"><img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()">' +
+      (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
+      '<div class="pb"><div class="card-title-row"><h3>' + esc(p.title) + '</h3><button type="button" class="favorite' + (isFavorite(p) ? ' is-favorite' : '') + '" data-i="' + i + '" aria-label="' + (isFavorite(p) ? 'Remove from' : 'Add to') + ' favourites" aria-pressed="' + isFavorite(p) + '">' + (isFavorite(p) ? '♥' : '♡') + '</button></div><p class="ptxt">' + esc(p.text) + "</p>" +
       '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" href="#" data-i="' + i + '">Open in ChatGPT</a>' : "") + "</div>" +
-      '<button type="button" class="copy" data-i="' + i + '">Copy prompt</button></div></article>';
+      '<div class="card-actions"><button type="button" class="view-prompt" data-i="' + i + '">View full prompt</button><button type="button" class="copy" data-i="' + i + '">Copy prompt</button></div></div></article>';
   }
   function render() {
     var list = P.map(function (p, i) { return [p, i]; }).filter(function (x) {
       var p = x[0], t = (p.title + " " + p.category + " " + p.tools + " " + p.text).toLowerCase();
-      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1);
+      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p));
     });
     note.textContent = NOTES[cur] || ""; note.hidden = !NOTES[cur];
     count.textContent = list.length + (list.length === 1 ? " prompt" : " prompts");
+    var favButton = document.getElementById("favorites-toggle");
+    if (favButton) { favButton.setAttribute("aria-pressed", favoritesOnly); favButton.textContent = (favoritesOnly ? "♥ Showing favourites" : "♡ Favourites") + " (" + Object.keys(favorites).filter(function (k) { return favorites[k]; }).length + ")"; }
     grid.innerHTML = list.length ? list.map(function (x) { return card(x[0], x[1]); }).join("") :
-      '<div class="empty">No prompts match that search. Try a shorter word or pick another category.</div>';
+      '<div class="empty">' + (favoritesOnly ? 'No favourites saved yet. Tap the heart on any prompt card to save it here.' : 'No prompts match that search. Try a shorter word or pick another category.') + '</div>';
   }
   function toast() {
     var t = document.getElementById("toast"); t.classList.add("show"); clearTimeout(toast.h);
@@ -72,20 +85,43 @@
     return ok ? Promise.resolve() : Promise.reject(new Error("Clipboard copy was not permitted"));
   }
 
+  function promptText(item) { return item.text + (keep.checked ? SUF : ""); }
+  function showPrompt(item) {
+    activePrompt = item;
+    modal.querySelector("#prompt-dialog-title").textContent = item.title;
+    modal.querySelector(".dialog-category").textContent = item.category + " · " + item.tools;
+    modal.querySelector(".dialog-copy").textContent = item.text;
+    if (!modal.open) modal.showModal();
+  }
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal || e.target.closest(".dialog-close") || e.target.closest(".dialog-close-btn")) modal.close();
+    var copyButton = e.target.closest(".dialog-copy-btn");
+    if (copyButton && activePrompt) copyText(promptText(activePrompt)).then(function () { copyButton.textContent = "Copied ✓"; copyButton.classList.add("ok"); toast(); setTimeout(function () { copyButton.textContent = "Copy prompt"; copyButton.classList.remove("ok"); }, 1600); }).catch(function () { copyButton.textContent = "Copy not available"; });
+  });
   grid.addEventListener("click", function (e) {
+    var favorite = e.target.closest(".favorite");
+    if (favorite) {
+      var favItem = P[+favorite.dataset.i];
+      if (favItem) { var key = favItem.id || slug(favItem.title); if (favorites[key]) delete favorites[key]; else favorites[key] = true; saveFavorites(); render(); }
+      return;
+    }
+    var view = e.target.closest(".view-prompt");
+    if (view) { var viewItem = P[+view.dataset.i]; if (viewItem) showPrompt(viewItem); return; }
     var open = e.target.closest(".open");
     if (open) {
       e.preventDefault();
       var item = P[+open.dataset.i];
-      if (item) window.open("https://chatgpt.com/?q=" + encodeURIComponent(item.text + (keep.checked ? SUF : "")), "_blank", "noopener");
+      if (item) window.open("https://chatgpt.com/?q=" + encodeURIComponent(promptText(item)), "_blank", "noopener");
       return;
     }
     var b = e.target.closest(".copy"); if (!b) return;
-    copyText(P[+b.dataset.i].text + (keep.checked ? SUF : "")).then(function () {
+    copyText(promptText(P[+b.dataset.i])).then(function () {
       b.textContent = "Copied ✓"; b.classList.add("ok"); toast();
       setTimeout(function () { b.textContent = "Copy prompt"; b.classList.remove("ok"); }, 1600);
     }).catch(function () { b.textContent = "Press and hold to copy"; });
   });
+  var favoritesToggle = document.getElementById("favorites-toggle");
+  if (favoritesToggle) favoritesToggle.addEventListener("click", function () { favoritesOnly = !favoritesOnly; render(); });
   chips.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.c; drawChips(); render(); });
   input.addEventListener("input", function (e) { q = e.target.value.trim().toLowerCase(); render(); });
 
