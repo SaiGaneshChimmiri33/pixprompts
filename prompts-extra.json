@@ -542,7 +542,8 @@
       "#E9CBA5"
     ],
     "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a polished, photorealistic full-frame portrait of a stylish young man standing confidently in a lush garden. Use a relaxed natural pose, smart black shirt, soft daylight, leafy bokeh and a flattering eye-level camera angle. Keep the entire head and upper body naturally inside the frame, with realistic hands, skin texture and proportions. No collage, no split image, no text."
+    "text": "Create a polished, photorealistic full-frame portrait of a stylish young man standing confidently in a lush garden. Use a relaxed natural pose, smart black shirt, soft daylight, leafy bokeh and a flattering eye-level camera angle. Keep the entire head and upper body naturally inside the frame, with realistic hands, skin texture and proportions. No collage, no split image, no text.",
+    "featured": true
   },
   {
     "id": "x-model-m-02",
@@ -590,7 +591,8 @@
       "#EAC6D9"
     ],
     "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
-    "text": "Create a graceful photorealistic portrait of one young South Asian woman wearing an elegant purple traditional outfit with delicate embroidery and matching dupatta. Pose her naturally in a flowering garden, with a gentle smile, soft daylight and a blurred floral background. Frame her head and upper body fully, with natural hands, jewellery and realistic fabric. One woman only; no collage or text."
+    "text": "Create a graceful photorealistic portrait of one young South Asian woman wearing an elegant purple traditional outfit with delicate embroidery and matching dupatta. Pose her naturally in a flowering garden, with a gentle smile, soft daylight and a blurred floral background. Frame her head and upper body fully, with natural hands, jewellery and realistic fabric. One woman only; no collage or text.",
+    "featured": true
   },
   {
     "id": "x-model-f-02",
@@ -638,7 +640,8 @@
       "#A76B52"
     ],
     "image": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85",
-    "text": "Create one complete photorealistic image of a couple walking together through a garden at golden hour. Show both people fully and naturally in the same scene, with relaxed expressions, coordinated casual outfits and warm sunlight. Keep both faces, hands and bodies unobstructed and proportionate. Use a cinematic vertical composition. This is a couple image, not a collage or split layout."
+    "text": "Create one complete photorealistic image of a couple walking together through a garden at golden hour. Show both people fully and naturally in the same scene, with relaxed expressions, coordinated casual outfits and warm sunlight. Keep both faces, hands and bodies unobstructed and proportionate. Use a cinematic vertical composition. This is a couple image, not a collage or split layout.",
+    "featured": true
   },
   {
     "id": "x-model-c-02",
