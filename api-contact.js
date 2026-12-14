@@ -1,12 +1,14 @@
-import { json, readForm, redirect, newestFirstKey, noKV } from "./util.js";
+import { json, readForm, redirect, newestFirstKey, noKV, sameOrigin, isRateLimited } from "./util.js";
 
 // Contact form. Messages are stored in KV
 // and shown in /admin under "Inbox".
 export const onRequestPost = async ({ request, env }) => {
   if (!env.PIXPROMPTS) return noKV();
+  if (!sameOrigin(request)) return redirect("/contact?error=1");
   let f;
   try { f = await readForm(request); } catch { return json({ error: "bad request" }, 400); }
   if (f["bot-field"]) return redirect("/contact?sent=1"); // honeypot: pretend success
+  if (await isRateLimited(request, env, "contact", 8, 3600)) return redirect("/contact?error=1");
   const name = String(f.name || "").trim().slice(0, 100);
   const email = String(f.email || "").trim().slice(0, 200);
   const message = String(f.message || "").trim().slice(0, 4000);

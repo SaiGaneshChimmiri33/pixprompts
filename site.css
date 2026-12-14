@@ -487,3 +487,8 @@ body{line-height:1.6}
 /* One 4×4 contact sheet supplies the selected portrait tile on both card types. */
 .showcase-example,.sprite-photo{background-image:url("/assets/indian-models-sprite.jpg");background-size:400% 400%;background-repeat:no-repeat}
 .showcase-ai{display:none!important}
+
+/* Newsletter consent: visible, keyboard-friendly opt-in beside the signup form. */
+.cta form .newsletter-consent{display:flex;flex:1 0 100%;align-items:flex-start;gap:9px;color:#d6d0c8;font-size:.76rem;line-height:1.45}
+.newsletter-consent input{flex:none;width:16px;height:16px;margin:2px 0 0;accent-color:var(--orange)}
+.newsletter-consent a{color:inherit;text-decoration:underline;text-underline-offset:2px}
