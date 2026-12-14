@@ -49,6 +49,13 @@ Reviewed the recursive repository tree and the homepage, prompt data, frontend J
 - Removed the non-existent /layout.js request from the server-rendered post template.
 - No deployment, production KV data changes, DNS changes, publisher-ID changes, or AdSense configuration changes were made.
 
+## Phase 3 validation
+- GitHub Actions workflow `Validate PixPrompts` completed successfully on the repair branch (run ID 49215497904).
+- Validation script checked both prompt JSON collections, required prompt fields, safe local asset paths, existence of referenced image files, alt text, showcase example counts, homepage seed JSON, stale /img references, and the missing /layout.js reference.
+- JavaScript syntax checks completed successfully for repository root JavaScript files.
+- Separate repository-tree check confirmed all 32 prompt/gallery image references resolve to existing assets (18 unique asset paths).
+- These checks do not replace live-browser testing, Lighthouse/Core Web Vitals measurement, production KV verification, or AdSense review.
+
 ## Recommended repair order
 1. Fix prompt-to-image mapping first: use only relevant available assets, give each applicable card a correct alt label, preserve separate male/female portraits for showcase cards, and keep gradient placeholders only where the pack has no suitable image (e.g. food, pet, product, political/team-specific imagery).
 2. Remove/replace stale /img references in the homepage fallback markup and confirm no other missing local asset paths.
