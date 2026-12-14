@@ -465,7 +465,8 @@
     ],
     "text": "Create a clean professional headshot from my uploaded photo for a work profile. Keep my identity, facial structure, age, skin tone, hairstyle and natural expression recognisable. Use soft even lighting, a simple neutral background and neat but realistic clothing adjustments only if needed. Frame the head and shoulders with comfortable space above the head. Avoid changing my face, over-smoothing skin, adding fake company logos or making the result look like an artificial beauty filter.",
     "image": "",
-    "published": true
+    "published": true,
+    "imageSpriteIndex": 2
   },
   {
     "id": "x-guide-product-studio",
@@ -504,7 +505,8 @@
     ],
     "text": "Give my uploaded celebration photo a warm festive-evening atmosphere. Preserve every person's identity, clothing, pose and expression. Add a few tasteful warm lights or softly glowing lamps in the background, keeping decorations culturally respectful and appropriate to the scene. Balance the warm highlights with natural skin tones and realistic shadows. Keep the people as the focus and avoid clutter, invented religious symbols or excessive sparkle.",
     "image": "",
-    "published": true
+    "published": true,
+    "imageSpriteIndex": 3
   },
   {
     "id": "x-guide-photo-restoration",
@@ -547,16 +549,14 @@
     "text": "Create a cinematic portrait of the person in my uploaded photo with natural directional lighting, shallow depth of field, and a warm, professional look. Use a softly blurred outdoor background, realistic skin texture, and natural proportions. Preserve the person's identity and expression.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 0,
         "spriteRow": 0,
         "label": "♂ Male Example",
         "alt": "Male portrait example for cinematic portrait"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 0,
-        "spriteRow": 1,
+        "spriteCol": 2,
+        "spriteRow": 2,
         "label": "♀ Female Example",
         "alt": "Female portrait example for cinematic portrait"
       }
@@ -577,16 +577,14 @@
     "text": "Create a traditional Indian portrait of the person in my uploaded photo, with elegant ethnic wear, tasteful jewellery, a graceful pose, and a vibrant cultural background. Use warm natural light and rich festive colours while preserving the person's identity and natural facial details.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 1,
-        "spriteRow": 0,
+        "spriteRow": 1,
         "label": "♂ Male Example",
         "alt": "Male portrait example for traditional Indian style"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 1,
-        "spriteRow": 1,
+        "spriteRow": 0,
         "label": "♀ Female Example",
         "alt": "Female portrait example in blue traditional attire"
       }
@@ -607,16 +605,14 @@
     "text": "Create a romantic couple photograph using the people in my reference photo. Capture a natural candid moment, warm expressions, coordinated outfits, and a beautiful outdoor background at golden hour. Show both people together in one complete image, with natural proportions and unobstructed faces.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 2,
-        "spriteRow": 0,
+        "spriteRow": 1,
         "label": "♂ Male Example",
         "alt": "Couple portrait example in warm outdoor light"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 2,
-        "spriteRow": 1,
+        "spriteCol": 0,
+        "spriteRow": 3,
         "label": "♀ Female Example",
         "alt": "Second couple portrait example"
       }
@@ -637,16 +633,14 @@
     "text": "Create a joyful Indian festival portrait of the person in my uploaded photo. Include elegant traditional clothing, glowing festive lights, warm golden tones, and a lively celebratory atmosphere. Keep the person's face, hands, outfit details, and proportions natural and realistic.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 3,
-        "spriteRow": 0,
+        "spriteRow": 1,
         "label": "♂ Male Example",
         "alt": "Male portrait example for festive style"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
         "spriteCol": 3,
-        "spriteRow": 1,
+        "spriteRow": 0,
         "label": "♀ Female Example",
         "alt": "Female portrait example for festive style"
       }
@@ -667,16 +661,14 @@
     "text": "Create a polished professional headshot of the person in my uploaded photo. Use a clean neutral background, modern business attire, flattering soft studio lighting, and a confident approachable expression. Keep facial identity, realistic skin texture, and natural proportions accurate.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 4,
+        "spriteCol": 2,
         "spriteRow": 0,
         "label": "♂ Male Example",
         "alt": "Male professional portrait example"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 4,
-        "spriteRow": 1,
+        "spriteCol": 1,
+        "spriteRow": 3,
         "label": "♀ Female Example",
         "alt": "Female professional portrait example"
       }
@@ -697,16 +689,14 @@
     "text": "Transform the person in my uploaded photo into an expressive watercolor-style illustration. Use delicate brush strokes, artistic colour washes, a textured paper feel, and a creative background. Retain recognisable facial features and the original pose while making the result painterly.",
     "exampleImages": [
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 5,
-        "spriteRow": 0,
+        "spriteCol": 0,
+        "spriteRow": 2,
         "label": "♂ Male Example",
         "alt": "Male portrait reference for artistic illustration"
       },
       {
-        "src": "/assets/indian-models-sprite.jpg",
-        "spriteCol": 5,
-        "spriteRow": 1,
+        "spriteCol": 2,
+        "spriteRow": 3,
         "label": "♀ Female Example",
         "alt": "Female portrait reference for artistic illustration"
       }

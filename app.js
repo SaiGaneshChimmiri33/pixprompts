@@ -44,9 +44,9 @@
   function card(p, i) {
     if (p.layout === "showcase" && p.exampleImages.length >= 2) {
       var samples = p.exampleImages.slice(0, 2).map(function (sample) {
-        var col = Math.max(0, Math.min(5, Number(sample.spriteCol) || 0));
-        var row = Number(sample.spriteRow) === 1 ? 1 : 0;
-        return '<div class="showcase-example" role="img" aria-label="' + esc(sample.alt || (p.title + " example")) + '" style="background-position:' + (col * 20) + '% ' + (row * 100) + '%"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
+        var col = Math.max(0, Math.min(3, Number(sample.spriteCol) || 0));
+        var row = Math.max(0, Math.min(3, Number(sample.spriteRow) || 0));
+        return '<div class="showcase-example" role="img" aria-label="' + esc(sample.alt || (p.title + " example")) + '" style="background-position:' + (col * 100 / 3) + '% ' + (row * 100 / 3) + '%"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
       }).join("");
       return '<article class="pcard showcase-card"><div class="showcase-pair">' + samples + '</div>' +
         '<div class="showcase-body"><div class="showcase-heading"><span class="showcase-sparkle" aria-hidden="true">✦</span><h3>' + esc(p.title) + '</h3></div>' +
@@ -55,7 +55,10 @@
         '<button type="button" class="copy showcase-copy" data-i="' + i + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy Prompt</button></div></article>';
     }
     var src = p.image || "/img/" + slug(p.title) + ".jpg";
-    return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '"><img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()">' +
+    var imageMarkup = Number.isInteger(p.imageSpriteIndex) ?
+      '<div class="pi sprite-photo" role="img" aria-label="Portrait example for ' + esc(p.title) + '" style="background-position:' + ((p.imageSpriteIndex % 4) * 100 / 3) + '% ' + (Math.floor(p.imageSpriteIndex / 4) * 100 / 3) + '%"></div>' :
+      '<img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()">';
+    return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '">' + imageMarkup +
       (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
       '<div class="pb"><div class="card-title-row"><h3>' + esc(p.title) + '</h3><button type="button" class="favorite' + (isFavorite(p) ? ' is-favorite' : '') + '" data-i="' + i + '" aria-label="' + (isFavorite(p) ? 'Remove from' : 'Add to') + ' favourites" aria-pressed="' + isFavorite(p) + '">' + (isFavorite(p) ? '♥' : '♡') + '</button></div><p class="ptxt">' + esc(p.text) + "</p>" +
       '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" href="#" data-i="' + i + '">Open in ChatGPT</a>' : "") + "</div>" +
