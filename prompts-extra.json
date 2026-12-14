@@ -597,7 +597,9 @@
         "alt": "Female example: Indian portrait in green traditional attire.",
         "src": "/assets/female_model_02.jpg"
       }
-    ]
+    ],
+    "image": "/assets/traditional_female_purple_saree.jpg",
+    "imageAlt": "Indian woman in a traditional purple saree."
   },
   {
     "id": "showcase-couple-photography",
