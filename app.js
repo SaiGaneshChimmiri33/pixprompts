@@ -18,7 +18,7 @@
   modal.innerHTML = '<div class="prompt-dialog-head"><div><p class="eyebrow">Full prompt</p><h2 id="prompt-dialog-title"></h2></div><button type="button" class="dialog-close" aria-label="Close prompt">×</button></div><p class="dialog-category"></p><div class="dialog-copy"></div><div class="dialog-actions"><button type="button" class="copy dialog-copy-btn">Copy prompt</button><button type="button" class="btn btn-line dialog-close-btn">Close</button></div>';
   document.body.appendChild(modal);
   var activePrompt = null;
-  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "", imageSpriteIndex: Number.isInteger(x.imageSpriteIndex) && x.imageSpriteIndex >= 0 && x.imageSpriteIndex < 16 ? x.imageSpriteIndex : null, exampleImages: Array.isArray(x.exampleImages) ? x.exampleImages : [], summary: x.summary || "", layout: x.layout || "", featured: !!x.featured }; }
+  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "", imageAlt: String(x.imageAlt || ("Sample result for " + (x.title || "prompt"))).slice(0, 160), imageSpriteIndex: Number.isInteger(x.imageSpriteIndex) && x.imageSpriteIndex >= 0 && x.imageSpriteIndex < 16 ? x.imageSpriteIndex : null, exampleImages: Array.isArray(x.exampleImages) ? x.exampleImages : [], summary: x.summary || "", layout: x.layout || "", featured: !!x.featured }; }
   try { P = JSON.parse(document.getElementById("seed").textContent).map(norm); } catch (e) { P = []; }
   var BASE = P.slice(), EX = [];
   var NOTES = {
@@ -61,7 +61,9 @@
       var samples = p.exampleImages.slice(0, 2).map(function (sample) {
         var col = Math.max(0, Math.min(3, Number(sample.spriteCol) || 0));
         var row = Math.max(0, Math.min(3, Number(sample.spriteRow) || 0));
-        return '<div class="showcase-example" role="img" aria-label="' + esc(sample.alt || (p.title + " example")) + '" style="background-position:' + (col * 100 / 3) + '% ' + (row * 100 / 3) + '%"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
+        var src = typeof sample.src === "string" && /^\/assets\/[\w./-]+$/.test(sample.src) && sample.src.indexOf("..") === -1 ? sample.src : "";
+        var photo = src ? '<img src="' + esc(src) + '" alt="' + esc(sample.alt || (p.title + " example")) + '" loading="lazy" decoding="async">' : "";
+        return '<div class="showcase-example">' + photo + '<span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
       }).join("");
       return '<article class="pcard showcase-card"><div class="showcase-pair">' + samples + '</div>' +
         '<div class="showcase-body"><div class="showcase-heading"><span class="showcase-sparkle" aria-hidden="true">✦</span><h3>' + esc(p.title) + '</h3></div>' +
@@ -71,7 +73,7 @@
     }
     var imageMarkup = Number.isInteger(p.imageSpriteIndex) ?
       '<div class="pi sprite-photo" role="img" aria-label="Portrait example for ' + esc(p.title) + '" style="background-position:' + ((p.imageSpriteIndex % 4) * 100 / 3) + '% ' + (Math.floor(p.imageSpriteIndex / 4) * 100 / 3) + '%"></div>' :
-      (p.image ? '<img class="pi" src="' + esc(p.image) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()">' : '');
+      (p.image ? '<img class="pi" src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || ("Sample result for " + p.title)) + '" loading="lazy" decoding="async" onerror="this.remove()">' : '');
     return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '">' + imageMarkup +
       (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
       '<div class="pb"><div class="card-title-row"><h3>' + esc(p.title) + '</h3><button type="button" class="favorite' + (isFavorite(p) ? ' is-favorite' : '') + '" data-i="' + i + '" aria-label="' + (isFavorite(p) ? 'Remove from' : 'Add to') + ' favourites" aria-pressed="' + isFavorite(p) + '">' + (isFavorite(p) ? '♥' : '♡') + '</button></div><p class="ptxt">' + esc(p.text) + "</p>" +
@@ -171,6 +173,20 @@
 
   fetch("/api/prompts").then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !Array.isArray(d.prompts) || !d.prompts.length) return;
-    BASE = d.prompts.map(norm); rebuild();
+    var defaults = BASE.slice();
+    BASE = d.prompts.map(function (remote) {
+      var item = norm(remote);
+      var fallback = defaults.find(function (p) { return p.title.toLowerCase() === item.title.toLowerCase(); });
+      if (!fallback) return item;
+      return Object.assign({}, fallback, item, {
+        image: item.image || fallback.image,
+        imageAlt: item.imageAlt || fallback.imageAlt,
+        imageSpriteIndex: Number.isInteger(item.imageSpriteIndex) ? item.imageSpriteIndex : fallback.imageSpriteIndex,
+        layout: item.layout || fallback.layout,
+        summary: item.summary || fallback.summary,
+        exampleImages: item.exampleImages.length ? item.exampleImages : fallback.exampleImages
+      });
+    });
+    rebuild();
   }).catch(function () {});
 })();
