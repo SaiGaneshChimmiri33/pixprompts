@@ -470,7 +470,7 @@ body{line-height:1.6}
 .showcase-copy:hover{background:#DD4C05}
 .showcase-copy svg{flex:none}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.showcase-pair{gap:6px;padding:6px 6px 0}.showcase-example{aspect-ratio:.68}.showcase-body{padding:13px;gap:8px}.showcase-heading h3{font-size:1.1rem}.showcase-ai{font-size:.68rem}.showcase-prompt{font-size:.87rem;min-height:0;padding:13px}.showcase-copy{min-height:48px;font-size:1rem}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.showcase-pair{gap:5px;padding:5px 5px 0}.showcase-example{aspect-ratio:.68}.showcase-body{padding:10px;gap:7px}.showcase-heading h3{font-size:.98rem}.showcase-ai{font-size:.62rem}.showcase-prompt{font-size:.78rem;min-height:0;padding:10px}.showcase-copy{min-height:44px;font-size:.9rem}}\n@media(max-width:359px){.grid{grid-template-columns:minmax(0,1fr)}}
 
 
 /* Reference header strip for the PixPrompts prompt showcase */
