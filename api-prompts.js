@@ -9,6 +9,16 @@ const clean = (x) => ({
   colors: [color((x.colors || [])[0]), color((x.colors || [])[1])],
   text: String(x.text || "").trim().slice(0, 1500),
   image: /^\/(img|api\/img)\/[\w.\-]+$/.test(x.image || "") ? x.image : "",
+  imageSpriteIndex: Number.isInteger(x.imageSpriteIndex) && x.imageSpriteIndex >= 0 && x.imageSpriteIndex < 16 ? x.imageSpriteIndex : null,
+  layout: x.layout === "showcase" ? "showcase" : "",
+  summary: String(x.summary || "").trim().slice(0, 180),
+  exampleImages: Array.isArray(x.exampleImages) ? x.exampleImages.slice(0, 2).map((sample) => ({
+    label: String(sample?.label || "Example").slice(0, 40),
+    alt: String(sample?.alt || "").slice(0, 160),
+    spriteCol: Number.isInteger(sample?.spriteCol) && sample.spriteCol >= 0 && sample.spriteCol < 4 ? sample.spriteCol : 0,
+    spriteRow: Number.isInteger(sample?.spriteRow) && sample.spriteRow >= 0 && sample.spriteRow < 4 ? sample.spriteRow : 0,
+  })) : [],
+  featured: x.featured === true,
   published: x.published !== false,
 });
 

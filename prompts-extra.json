@@ -413,7 +413,8 @@
     ],
     "text": "Turn my uploaded graduation photo into a polished keepsake portrait. Preserve my face, expression, skin tone, hairstyle, body proportions, graduation gown and any visible certificate or cap details. Improve the lighting gently and place me in a softly focused campus setting with natural daylight. Keep the scene proud but understated, like a real photograph from graduation day. Do not invent a university logo, award, degree title or text.",
     "image": "",
-    "published": true
+    "published": true,
+    "imageSpriteIndex": 8
   },
   {
     "id": "x-guide-pet-portrait",
@@ -466,7 +467,7 @@
     "text": "Create a clean professional headshot from my uploaded photo for a work profile. Keep my identity, facial structure, age, skin tone, hairstyle and natural expression recognisable. Use soft even lighting, a simple neutral background and neat but realistic clothing adjustments only if needed. Frame the head and shoulders with comfortable space above the head. Avoid changing my face, over-smoothing skin, adding fake company logos or making the result look like an artificial beauty filter.",
     "image": "",
     "published": true,
-    "imageSpriteIndex": 2
+    "imageSpriteIndex": 8
   },
   {
     "id": "x-guide-product-studio",
@@ -506,7 +507,7 @@
     "text": "Give my uploaded celebration photo a warm festive-evening atmosphere. Preserve every person's identity, clothing, pose and expression. Add a few tasteful warm lights or softly glowing lamps in the background, keeping decorations culturally respectful and appropriate to the scene. Balance the warm highlights with natural skin tones and realistic shadows. Keep the people as the focus and avoid clutter, invented religious symbols or excessive sparkle.",
     "image": "",
     "published": true,
-    "imageSpriteIndex": 3
+    "imageSpriteIndex": 13
   },
   {
     "id": "x-guide-photo-restoration",
@@ -532,7 +533,8 @@
     ],
     "text": "Transform my uploaded photo into a delicate hand-painted watercolour illustration. Keep the people, pets or main subject recognisable, preserving their pose, silhouette, clothing and important details. Use translucent washes, gentle pigment blooms, fine paper texture and a restrained natural palette. Let the background simplify softly without losing the original scene's meaning. Avoid thick cartoon outlines, plastic-looking effects or changing the subject's identity.",
     "image": "",
-    "published": true
+    "published": true,
+    "imageSpriteIndex": 15
   },
   {
     "id": "showcase-cinematic-portrait",
