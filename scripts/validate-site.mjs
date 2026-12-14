@@ -38,10 +38,12 @@ for (const prompts of collections) {
 }
 
 const homepage = fs.readFileSync("index.html", "utf8");
-const seedMatch = homepage.match(/<script type="application\\/json" id="seed">([\\s\\S]*?)<\\/script>/);
-if (!seedMatch) errors.push("Homepage prompt seed block is missing.");
+const seedStart = homepage.indexOf('<script type="application/json" id="seed">');
+const seedEnd = seedStart < 0 ? -1 : homepage.indexOf("</script>", seedStart);
+if (seedStart < 0 || seedEnd < 0) errors.push("Homepage prompt seed block is missing.");
 else {
-  try { JSON.parse(seedMatch[1]); } catch { errors.push("Homepage prompt seed is not valid JSON."); }
+  const seedJson = homepage.slice(seedStart + '<script type="application/json" id="seed">'.length, seedEnd);
+  try { JSON.parse(seedJson); } catch { errors.push("Homepage prompt seed is not valid JSON."); }
 }
 if (homepage.includes("/img/")) errors.push("Homepage still contains stale /img/ image paths.");
 if (fs.readFileSync("post-template.html", "utf8").includes("/layout.js")) errors.push("Post template references missing /layout.js.");
@@ -54,20 +56,19 @@ for (const file of htmlFiles) {
   if (adTag < 0) continue;
   adPages += 1;
   const consentDefault = html.indexOf('gtag("consent", "default"');
-  if (consentDefault < 0 || consentDefault > adTag) {
-    errors.push(`Consent defaults must appear before the AdSense tag in ${file}.`);
-  }
+  if (consentDefault < 0 || consentDefault > adTag) errors.push(`Consent defaults must appear before the AdSense tag in ${file}.`);
 }
 const adsTxt = fs.readFileSync("ads.txt", "utf8");
-const publisher = adsTxt.match(/^google\\.com,\\s*(pub-\\d+),\\s*DIRECT,/m);
-if (!publisher) errors.push("ads.txt is missing a valid Google publisher record.");
-else if (!homepage.includes("client=ca-" + publisher[1])) errors.push("ads.txt publisher ID does not match the homepage AdSense client ID.");
+const publisherLine = adsTxt.split("\n").find((line) => line.startsWith("google.com, pub-") && line.includes(", DIRECT,"));
+const publisherId = publisherLine ? publisherLine.split(",")[1].trim() : "";
+if (!publisherId) errors.push("ads.txt is missing a valid Google publisher record.");
+else if (!homepage.includes("client=ca-" + publisherId)) errors.push("ads.txt publisher ID does not match the homepage AdSense client ID.");
 
 const styles = fs.readFileSync("site.css", "utf8");
-if (!/@media\\s*\\(max-width:\\s*560px\\)[\\s\\S]*?\\.grid\\s*\\{[^}]*repeat\\(2,minmax\\(0,1fr\\)\\)/.test(styles)) {
+if (!styles.includes("@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))")) {
   errors.push("Mobile gallery should use two columns at widths up to 560px.");
 }
-if (!/@media\\s*\\(max-width:\\s*359px\\)[\\s\\S]*?\\.grid\\s*\\{[^}]*minmax\\(0,1fr\\)/.test(styles)) {
+if (!styles.includes("@media(max-width:359px){.grid{grid-template-columns:minmax(0,1fr)}")) {
   errors.push("Very narrow screens should fall back to one gallery column.");
 }
 const app = fs.readFileSync("app.js", "utf8");
