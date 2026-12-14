@@ -18,7 +18,7 @@
   modal.innerHTML = '<div class="prompt-dialog-head"><div><p class="eyebrow">Full prompt</p><h2 id="prompt-dialog-title"></h2></div><button type="button" class="dialog-close" aria-label="Close prompt">×</button></div><p class="dialog-category"></p><div class="dialog-copy"></div><div class="dialog-actions"><button type="button" class="copy dialog-copy-btn">Copy prompt</button><button type="button" class="btn btn-line dialog-close-btn">Close</button></div>';
   document.body.appendChild(modal);
   var activePrompt = null;
-  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "", featured: !!x.featured }; }
+  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, image: x.image || "", exampleImages: Array.isArray(x.exampleImages) ? x.exampleImages : [], summary: x.summary || "", layout: x.layout || "", featured: !!x.featured }; }
   try { P = JSON.parse(document.getElementById("seed").textContent).map(norm); } catch (e) { P = []; }
   var BASE = P.slice(), EX = [];
   var NOTES = {
@@ -42,6 +42,16 @@
     chips.innerHTML = cats.map(function (c) { return '<button type="button" class="chip" aria-pressed="' + (c === cur) + '" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
   }
   function card(p, i) {
+    if (p.layout === "showcase" && p.exampleImages.length >= 2) {
+      var samples = p.exampleImages.slice(0, 2).map(function (sample) {
+        return '<div class="showcase-example"><img src="' + esc(sample.src) + '" alt="' + esc(sample.alt || (p.title + " example")) + '" loading="lazy"><span class="showcase-example-label">' + esc(sample.label || "Example") + '</span></div>';
+      }).join("");
+      return '<article class="pcard showcase-card"><div class="showcase-pair">' + samples + '</div>' +
+        '<div class="showcase-body"><div class="showcase-heading"><span class="showcase-sparkle" aria-hidden="true">✦</span><h3>' + esc(p.title) + '</h3><span class="showcase-ai">✦ AI Generated</span></div>' +
+        '<p class="showcase-subtitle">' + esc(p.summary || "Two stunning examples · One powerful prompt") + '</p>' +
+        '<p class="showcase-prompt">' + esc(p.text) + '</p>' +
+        '<button type="button" class="copy showcase-copy" data-i="' + i + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy Prompt</button></div></article>';
+    }
     var src = p.image || "/img/" + slug(p.title) + ".jpg";
     return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '"><img class="pi" src="' + esc(src) + '" alt="Sample result for ' + esc(p.title) + '" loading="lazy" onerror="this.remove()">' +
       (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
