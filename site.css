@@ -487,3 +487,21 @@ body{line-height:1.6}
 /* One 4×4 contact sheet supplies the selected portrait tile on both card types. */
 .sprite-photo{background-image:url("/assets/indian-models-sprite.jpg");background-size:400% 400%;background-repeat:no-repeat}
 .showcase-ai{display:none!important}
+
+/* Mobile gallery: retain the reference two-column card layout on phones. */
+@media (max-width:560px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .showcase-pair { gap:4px; padding:4px 4px 0; }
+  .showcase-example { aspect-ratio:.68; }
+  .showcase-body { padding:9px; gap:6px; }
+  .showcase-heading h3 { font-size:.95rem; overflow-wrap:anywhere; }
+  .showcase-prompt { min-height:0; padding:10px; font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; }
+  .showcase-copy { min-height:42px; font-size:.84rem; }
+}
+@media (max-width:359px) {
+  .grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .showcase-body { padding:13px; gap:8px; }
+  .showcase-heading h3 { font-size:1.08rem; }
+  .showcase-prompt { padding:13px; font-size:.88rem; }
+  .showcase-copy { min-height:46px; font-size:.98rem; }
+}
