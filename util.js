@@ -63,6 +63,27 @@ export const sameOrigin = (request) => {
 export const noKV = () =>
   json({ error: "KV binding PIXPROMPTS is not configured. See CLOUDFLARE_SETUP.md." }, 500, { "cache-control": "no-store" });
 
+
+ // Best-effort public-form rate limit. Visitor IPs are hashed before being used
+ // in KV keys; raw IP addresses are not stored by this helper.
+ export const rateLimit = async (request, env, namespace, limit, windowSeconds) => {
+   const ip = request.headers.get("cf-connecting-ip") || "unknown";
+   const digest = await sha256(namespace + ":" + ip);
+   const bucket = Array.from(digest).slice(0, 12).map((v) => v.toString(16).padStart(2, "0")).join("");
+   const key = "rl:" + namespace + ":" + bucket;
+   const now = Date.now();
+   try {
+     const record = await env.PIXPROMPTS.get(key, "json");
+     const count = record && record.resetAt > now ? Number(record.count) || 0 : 0;
+     if (count >= limit) return true;
+     await env.PIXPROMPTS.put(key, JSON.stringify({ count: count + 1, resetAt: now + windowSeconds * 1000 }), { expirationTtl: windowSeconds });
+     return false;
+   } catch {
+     // Keep public forms available during transient KV failures.
+     return false;
+   }
+ };
+
 // Reverse-timestamp keys so KV's ascending list order returns newest first.
 export const newestFirstKey = (prefix) =>
   `${prefix}${String(9999999999999 - Date.now()).padStart(13, "0")}-${crypto.randomUUID().slice(0, 8)}`;
