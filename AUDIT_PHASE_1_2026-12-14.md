@@ -39,6 +39,16 @@ Reviewed the recursive repository tree and the homepage, prompt data, frontend J
 - Homepage has title, description, canonical URL, Open Graph metadata, Twitter card, and WebSite/FAQ structured data.
 - AdSense loader and ads.txt publisher record are present in source and appear consistent; live verification was unavailable.
 
+## Phase 2 implementation update (branch only)
+- Added direct /assets image references and descriptive alt text to suitable portrait, couple, festival, professional, cinematic and art-style prompt cards using existing ZIP-derived Indian model assets.
+- The six paired showcase cards now reference 12 individual male/female image files rather than sprite coordinates.
+- Updated homepage seed and no-JavaScript fallback markup, including removal of stale /img/ references.
+- Updated gallery rendering to use individual showcase image files and preserve static image defaults when saved API/KV prompt records omit image data.
+- Updated prompt API validation to accept safe /assets/ paths and paired-image src values.
+- Added best-effort hashed-IP KV rate limiting: contact form 5 submissions per 15 minutes; newsletter 3 per hour. This is an abuse-reduction layer, not an atomic rate limiter.
+- Removed the non-existent /layout.js request from the server-rendered post template.
+- No deployment, production KV data changes, DNS changes, publisher-ID changes, or AdSense configuration changes were made.
+
 ## Recommended repair order
 1. Fix prompt-to-image mapping first: use only relevant available assets, give each applicable card a correct alt label, preserve separate male/female portraits for showcase cards, and keep gradient placeholders only where the pack has no suitable image (e.g. food, pet, product, political/team-specific imagery).
 2. Remove/replace stale /img references in the homepage fallback markup and confirm no other missing local asset paths.
