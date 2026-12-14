@@ -1,4 +1,4 @@
-import { json, readForm, redirect, noKV } from "./util.js";
+import { json, readForm, redirect, noKV, rateLimit } from "./util.js";
 
 // Newsletter sign-up. One KV key per email (no duplicates).
 export const onRequestPost = async ({ request, env }) => {
@@ -6,6 +6,7 @@ export const onRequestPost = async ({ request, env }) => {
   let f;
   try { f = await readForm(request); } catch { return json({ error: "bad request" }, 400); }
   if (f["bot-field"]) return redirect("/?subscribed=1#signup");
+  if (await rateLimit(request, env, "subscribe", 3, 3600)) return redirect("/?error=1#signup");
   const email = String(f.email || "").trim().toLowerCase().slice(0, 200);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return redirect("/?error=1#signup");
   const key = "sub:" + email;

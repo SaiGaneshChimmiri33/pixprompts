@@ -1,6 +1,7 @@
 import { json, isAuthorized, sameOrigin, noKV } from "./util.js";
 
 const color = (v) => (/^#[0-9a-fA-F]{6}$/.test(v) ? v : "#FFB6C9");
+const assetPath = (v) => typeof v === "string" && /^\/assets\/[A-Za-z0-9._/-]+$/.test(v) && !v.includes("..") ? v : "";
 const clean = (x) => ({
   id: String(x.id || crypto.randomUUID()).slice(0, 60),
   title: String(x.title || "").trim().slice(0, 80),
@@ -8,13 +9,15 @@ const clean = (x) => ({
   tools: String(x.tools || "All tools").slice(0, 60),
   colors: [color((x.colors || [])[0]), color((x.colors || [])[1])],
   text: String(x.text || "").trim().slice(0, 1500),
-  image: /^\/(img|api\/img)\/[\w.\-]+$/.test(x.image || "") ? x.image : "",
+  image: assetPath(x.image) || (/^\/api\/img\/[\w.\-]+$/.test(x.image || "") ? x.image : ""),
+  imageAlt: String(x.imageAlt || "").trim().slice(0, 160),
   imageSpriteIndex: Number.isInteger(x.imageSpriteIndex) && x.imageSpriteIndex >= 0 && x.imageSpriteIndex < 16 ? x.imageSpriteIndex : null,
   layout: x.layout === "showcase" ? "showcase" : "",
   summary: String(x.summary || "").trim().slice(0, 180),
   exampleImages: Array.isArray(x.exampleImages) ? x.exampleImages.slice(0, 2).map((sample) => ({
     label: String(sample?.label || "Example").slice(0, 40),
     alt: String(sample?.alt || "").slice(0, 160),
+    src: assetPath(sample?.src),
     spriteCol: Number.isInteger(sample?.spriteCol) && sample.spriteCol >= 0 && sample.spriteCol < 4 ? sample.spriteCol : 0,
     spriteRow: Number.isInteger(sample?.spriteRow) && sample.spriteRow >= 0 && sample.spriteRow < 4 ? sample.spriteRow : 0,
   })) : [],

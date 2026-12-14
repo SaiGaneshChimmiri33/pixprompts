@@ -399,8 +399,9 @@
       "#A65A42"
     ],
     "text": "Edit our uploaded couple photo into a relaxed golden-hour portrait. Keep both people recognisable, with their original facial features, skin tones, hairstyles and natural expressions. Use soft late-afternoon sunlight, a subtle warm glow and a gently blurred outdoor background. Preserve our pose and the way we are standing together. Keep the result believable, with natural shadows and realistic skin texture; avoid heavy beauty filters or exaggerated romantic effects.",
-    "image": "",
-    "published": true
+    "image": "/assets/couple-golden-hour-walk.webp",
+    "published": true,
+    "imageAlt": "Couple portrait in warm golden-hour outdoor light."
   },
   {
     "id": "x-guide-graduation",
@@ -439,8 +440,9 @@
       "#3F555D"
     ],
     "text": "Give my street photo a cinematic monsoon atmosphere while keeping the original buildings, people, vehicles and composition recognisable. Add a light wet sheen to the road, soft reflections from existing lights and a gentle overcast mood. Keep rain believable and avoid dramatic flooding or storm damage. Preserve natural perspective, readable details and realistic colours. The final image should feel like a quiet scene photographed just after a shower.",
-    "image": "",
-    "published": true
+    "image": "/assets/man-urban-walk.webp",
+    "published": true,
+    "imageAlt": "Indian man walking in an urban street setting."
   },
   {
     "id": "x-guide-travel-postcard",
@@ -452,8 +454,9 @@
       "#5A8790"
     ],
     "text": "Turn my uploaded travel photo into an elegant modern postcard-style image. Preserve the actual place, people, landmarks and overall composition rather than replacing the destination with a generic scene. Improve light and colour gently, add a subtle film-like finish and leave clean negative space near one edge for me to add a location caption later. Do not generate fake signage, misspell place names or add text to the image.",
-    "image": "",
-    "published": true
+    "image": "/assets/couple-golden-hour-walk.webp",
+    "published": true,
+    "imageAlt": "Couple walking outdoors in a scenic setting."
   },
   {
     "id": "x-guide-professional-headshot",
@@ -465,9 +468,9 @@
       "#263B4A"
     ],
     "text": "Create a clean professional headshot from my uploaded photo for a work profile. Keep my identity, facial structure, age, skin tone, hairstyle and natural expression recognisable. Use soft even lighting, a simple neutral background and neat but realistic clothing adjustments only if needed. Frame the head and shoulders with comfortable space above the head. Avoid changing my face, over-smoothing skin, adding fake company logos or making the result look like an artificial beauty filter.",
-    "image": "",
+    "image": "/assets/professional_male_navy_suit.jpg",
     "published": true,
-    "imageSpriteIndex": 8
+    "imageAlt": "Professional Indian male headshot in a navy suit."
   },
   {
     "id": "x-guide-product-studio",
@@ -505,9 +508,9 @@
       "#7B3F32"
     ],
     "text": "Give my uploaded celebration photo a warm festive-evening atmosphere. Preserve every person's identity, clothing, pose and expression. Add a few tasteful warm lights or softly glowing lamps in the background, keeping decorations culturally respectful and appropriate to the scene. Balance the warm highlights with natural skin tones and realistic shadows. Keep the people as the focus and avoid clutter, invented religious symbols or excessive sparkle.",
-    "image": "",
+    "image": "/assets/festive_female_yellow_outfit.jpg",
     "published": true,
-    "imageSpriteIndex": 13
+    "imageAlt": "Indian woman in festive yellow attire."
   },
   {
     "id": "x-guide-photo-restoration",
@@ -532,9 +535,9 @@
       "#E6B7A5"
     ],
     "text": "Transform my uploaded photo into a delicate hand-painted watercolour illustration. Keep the people, pets or main subject recognisable, preserving their pose, silhouette, clothing and important details. Use translucent washes, gentle pigment blooms, fine paper texture and a restrained natural palette. Let the background simplify softly without losing the original scene's meaning. Avoid thick cartoon outlines, plastic-looking effects or changing the subject's identity.",
-    "image": "",
+    "image": "/assets/female_model_06.jpg",
     "published": true,
-    "imageSpriteIndex": 15
+    "imageAlt": "Indian woman portrait reference for a watercolour treatment."
   },
   {
     "id": "showcase-cinematic-portrait",
@@ -554,13 +557,15 @@
         "spriteCol": 0,
         "spriteRow": 0,
         "label": "♂ Male Example",
-        "alt": "Male portrait example for cinematic portrait"
+        "alt": "Male example: Indian cinematic portrait.",
+        "src": "/assets/male_model_01.jpg"
       },
       {
         "spriteCol": 2,
         "spriteRow": 2,
         "label": "♀ Female Example",
-        "alt": "Female portrait example for cinematic portrait"
+        "alt": "Female example: Indian portrait in a maroon outfit.",
+        "src": "/assets/female_model_01.jpg"
       }
     ]
   },
@@ -582,15 +587,19 @@
         "spriteCol": 1,
         "spriteRow": 1,
         "label": "♂ Male Example",
-        "alt": "Male portrait example for traditional Indian style"
+        "alt": "Male example: Indian traditional portrait.",
+        "src": "/assets/male_model_02.jpg"
       },
       {
         "spriteCol": 1,
         "spriteRow": 0,
         "label": "♀ Female Example",
-        "alt": "Female portrait example in blue traditional attire"
+        "alt": "Female example: Indian portrait in green traditional attire.",
+        "src": "/assets/female_model_02.jpg"
       }
-    ]
+    ],
+    "image": "/assets/traditional_female_purple_saree.jpg",
+    "imageAlt": "Indian woman in a traditional purple saree."
   },
   {
     "id": "showcase-couple-photography",
@@ -610,13 +619,15 @@
         "spriteCol": 2,
         "spriteRow": 1,
         "label": "♂ Male Example",
-        "alt": "Couple portrait example in warm outdoor light"
+        "alt": "Male example: Indian outdoor portrait.",
+        "src": "/assets/male_model_03.jpg"
       },
       {
         "spriteCol": 0,
         "spriteRow": 3,
         "label": "♀ Female Example",
-        "alt": "Second couple portrait example"
+        "alt": "Female example: Indian outdoor portrait in a floral outfit.",
+        "src": "/assets/female_model_03.jpg"
       }
     ]
   },
@@ -638,13 +649,15 @@
         "spriteCol": 3,
         "spriteRow": 1,
         "label": "♂ Male Example",
-        "alt": "Male portrait example for festive style"
+        "alt": "Male example: Indian festive portrait in red attire.",
+        "src": "/assets/male_model_04.jpg"
       },
       {
         "spriteCol": 3,
         "spriteRow": 0,
         "label": "♀ Female Example",
-        "alt": "Female portrait example for festive style"
+        "alt": "Female example: Indian festive portrait in yellow attire.",
+        "src": "/assets/female_model_04.jpg"
       }
     ]
   },
@@ -666,13 +679,15 @@
         "spriteCol": 2,
         "spriteRow": 0,
         "label": "♂ Male Example",
-        "alt": "Male professional portrait example"
+        "alt": "Male example: Indian professional portrait.",
+        "src": "/assets/male_model_05.jpg"
       },
       {
         "spriteCol": 1,
         "spriteRow": 3,
         "label": "♀ Female Example",
-        "alt": "Female professional portrait example"
+        "alt": "Female example: Indian professional portrait.",
+        "src": "/assets/female_model_05.jpg"
       }
     ]
   },
@@ -694,13 +709,15 @@
         "spriteCol": 0,
         "spriteRow": 2,
         "label": "♂ Male Example",
-        "alt": "Male portrait reference for artistic illustration"
+        "alt": "Male example: Indian portrait for an artistic treatment.",
+        "src": "/assets/male_model_06.jpg"
       },
       {
         "spriteCol": 2,
         "spriteRow": 3,
         "label": "♀ Female Example",
-        "alt": "Female portrait reference for artistic illustration"
+        "alt": "Female example: Indian portrait for an artistic treatment.",
+        "src": "/assets/female_model_06.jpg"
       }
     ]
   }
