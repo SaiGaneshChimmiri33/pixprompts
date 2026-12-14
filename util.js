@@ -55,9 +55,29 @@ export const isAuthorized = async (request, env) => {
 // Browsers always send Origin on cross-site writes; non-browser clients still need the password.
 export const sameOrigin = (request) => {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try { return new URL(origin).host === new URL(request.url).host; }
+  if (!origin) return true; // Non-browser clients still require the admin bearer token.
+  try { return new URL(origin).origin === new URL(request.url).origin; }
   catch { return false; }
+};
+
+// Best-effort per-IP fixed-window limiter for public forms. Cloudflare KV is
+// eventually consistent, so this reduces casual abuse but is not a WAF.
+export const isRateLimited = async (request, env, scope, limit, windowSeconds = 3600) => {
+  const ip = request.headers.get("cf-connecting-ip");
+  if (!ip || !env.PIXPROMPTS) return false;
+  const bucket = Math.floor(Date.now() / (windowSeconds * 1000));
+  const digest = await sha256(scope + ":" + ip);
+  const token = Array.from(digest).slice(0, 12).map((v) => v.toString(16).padStart(2, "0")).join("");
+  const key = "ratelimit:" + scope + ":" + token + ":" + bucket;
+  try {
+    const count = Number(await env.PIXPROMPTS.get(key)) || 0;
+    if (count >= limit) return true;
+    await env.PIXPROMPTS.put(key, String(count + 1), { expirationTtl: windowSeconds * 2 });
+  } catch {
+    // Do not make a KV hiccup take down legitimate contact or signup forms.
+    return false;
+  }
+  return false;
 };
 
 export const noKV = () =>

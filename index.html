@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5494858689136714" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -144,13 +144,14 @@
 
 <section class="wrap" id="signup" style="padding-bottom:clamp(30px,5vw,60px)"><div class="cta dark">
 <svg class="star" viewBox="-20 -20 40 40" width="74" height="74" aria-hidden="true" fill="currentColor"><path d="M0-15Q0 0 15 0Q0 0 0 15Q0 0-15 0Q0 0 0-15Z"/></svg>
-<div><h2>Get new trending prompts <em>every week.</em></h2><p>One short email. Unsubscribe anytime.</p></div>
+<div><h2>Get new prompt updates <em>as they arrive.</em></h2><p>Join our prompt update list. No automated emails are sent yet; you can request deletion at any time.</p></div>
 <form method="post" action="/api/subscribe">
 <input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" autocomplete="email">
-<button class="btn btn-orange" type="submit">Send me prompts <svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+<label class="newsletter-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to have my email stored for PixPrompts updates. See the <a href="/privacy">Privacy Policy</a>.</span></label>
+<button class="btn btn-orange" type="submit">Join the list <svg class="ar" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
 <p class="flash ok" data-flash="subscribed" role="status">Thanks! You’re on the list.</p>
-<p class="flash err" data-flash="error" role="alert">That email doesn’t look right. Check it and try again.</p>
+<p class="flash err" data-flash="error" role="alert">We couldn’t add your email. Check the address and try again later.</p>
 </div></section>
 <section class="follow"><div class="wrap"><h2>Follow PixPrompts</h2><p>New prompts and guides land on our social channels first.</p><div class="f-social"><a class="sp-pill" href="https://www.instagram.com/pix_prompts" target="_blank" rel="noopener noreferrer" aria-label="PixPrompts on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="sp-pill" href="https://pin.it/3BMyElXr8" target="_blank" rel="noopener noreferrer" aria-label="PixPrompts on Pinterest"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c2.8-1 4.8 1 4 3.2-.7 2-2.6 2.6-3.7 1.6M12.2 11.5L10.8 17"/></svg>Pinterest</a><a class="sp-pill" href="https://www.youtube.com/@FunnyStuff-oi4qm" target="_blank" rel="noopener noreferrer" aria-label="PixPrompts on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>YouTube</a><a class="sp-pill" href="https://x.com/PixPrompts" target="_blank" rel="noopener noreferrer" aria-label="PixPrompts on X (Twitter)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>X (Twitter)</a></div></div></section>
 </main>
