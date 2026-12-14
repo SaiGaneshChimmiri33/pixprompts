@@ -53,7 +53,7 @@
     var list = P.map(function (p, i) { return [p, i]; }).filter(function (x) {
       var p = x[0], t = (p.title + " " + p.category + " " + p.tools + " " + p.text).toLowerCase();
       return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p));
-    });
+    }).sort(function (a, b) { return (b[0].featured ? 1 : 0) - (a[0].featured ? 1 : 0); });
     note.textContent = NOTES[cur] || ""; note.hidden = !NOTES[cur];
     count.textContent = list.length + (list.length === 1 ? " prompt" : " prompts");
     var favButton = document.getElementById("favorites-toggle");
