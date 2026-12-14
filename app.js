@@ -127,7 +127,7 @@
     var b = e.target.closest(".copy"); if (!b) return;
     copyText(promptText(P[+b.dataset.i])).then(function () {
       b.textContent = "Copied ✓"; b.classList.add("ok"); toast();
-      setTimeout(function () { b.textContent = "Copy prompt"; b.classList.remove("ok"); }, 1600);
+      setTimeout(function () { b.innerHTML = b.classList.contains("showcase-copy") ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy Prompt' : "Copy prompt"; b.classList.remove("ok"); }, 1600);
     }).catch(function () { b.textContent = "Press and hold to copy"; });
   });
   var favoritesToggle = document.getElementById("favorites-toggle");
