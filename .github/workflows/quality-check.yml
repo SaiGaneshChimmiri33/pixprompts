@@ -39,5 +39,7 @@ jobs:
         run: node scripts/test-prompt-search-debounce.mjs
       - name: Test heading contrast
         run: node scripts/test-heading-contrast.mjs
+      - name: Test Gemini guide SEO and internal links
+        run: node scripts/test-gemini-guide.mjs
       - name: Validate form and privacy safeguards
         run: node scripts/validate-forms.mjs
