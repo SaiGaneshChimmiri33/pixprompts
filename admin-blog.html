@@ -56,7 +56,7 @@ a{color:var(--orange-text);font-weight:600}
 <p class="r"><a href="/admin">Prompts and inbox admin</a><button id="out">Sign out</button></p>
 </div></div>
 <script>
-var $=function(i){return document.getElementById(i)},tok=sessionStorage.getItem("t")||"",P=[],prev="",img="";
+var $=function(i){return document.getElementById(i)},tok="",P=[],prev="",img="";
 function msg(t,bad){$("msg").textContent=t;$("msg").style.color=bad?"#C23B00":"#0B6B3A"}
 function auth(){return{authorization:"Bearer "+tok}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -65,7 +65,7 @@ function fd(d){try{return new Date(d).toLocaleDateString()}catch(e){return""}}
 
 async function load(){
   var r=await call("GET","?all=1");
-  if(r.status===401){sessionStorage.removeItem("t");tok="";$("login").classList.remove("hide");$("app").classList.add("hide");if($("pw").value)msg("Wrong password.",1);return}
+  if(r.status===401){tok="";$("login").classList.remove("hide");$("app").classList.add("hide");if($("pw").value)msg("Wrong password.",1);return}
   if(!r.ok){msg(r.status===404?"The posts API is not deployed yet (404). Upload the new files and wait for the Cloudflare deploy.":"Server error ("+r.status+").",1);return}
   P=(await r.json()).posts||[];msg("");
   $("login").classList.add("hide");$("app").classList.remove("hide");draw()}
@@ -74,9 +74,9 @@ function draw(){
   $("list").innerHTML=P.map(function(p,i){return'<div class="it"><div><b>'+esc(p.title)+(p.published===false?'<span class="tg">draft</span>':"")+'</b><small>/blog/'+esc(p.slug)+" · "+esc(fd(p.date))+'</small></div><div><button data-e="'+i+'">Edit</button> <button data-v="'+i+'">'+(p.published===false?"Publish":"Hide")+'</button> '+(p.published===false?"":'<a href="/blog/'+esc(p.slug)+'" target="_blank" rel="noopener">View</a> ')+'<button class="d" data-d="'+i+'">Delete</button></div></div>'}).join("")||"<p>No posts yet. Write your first one above.</p>"}
 function reset(){prev="";img="";["t","s","c","sm","body"].forEach(function(i){$(i).value=""});$("pub").checked=true;$("im").value="";$("pv").classList.add("hide");$("fh").textContent="Write a post";$("cancel").classList.add("hide")}
 
-$("go").onclick=function(){tok=$("pw").value;sessionStorage.setItem("t",tok);load()};
+$("go").onclick=function(){tok=$("pw").value;$("pw").value="";load()};
 $("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
-$("out").onclick=function(){sessionStorage.removeItem("t");location.reload()};
+$("out").onclick=function(){tok="";location.reload()};
 $("cancel").onclick=reset;
 
 $("save").onclick=async function(){
