@@ -131,7 +131,12 @@
   var favoritesToggle = document.getElementById("favorites-toggle");
   if (favoritesToggle) favoritesToggle.addEventListener("click", function () { favoritesOnly = !favoritesOnly; render(); });
   chips.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.c; drawChips(); render(); });
-  input.addEventListener("input", function (e) { q = e.target.value.trim().toLowerCase(); render(); });
+  var searchTimer;
+  input.addEventListener("input", function (e) {
+    q = e.target.value.trim().toLowerCase();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 120);
+  });
 
   // Popular-style cards jump to the library with that category selected.
   document.querySelectorAll("[data-cat]").forEach(function (a) {
