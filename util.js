@@ -52,11 +52,12 @@ export const isAuthorized = async (request, env) => {
   return false;
 };
 
-// Browsers always send Origin on cross-site writes; non-browser clients still need the password.
+// Require an Origin header on state-changing browser requests and compare the full
+// origin (scheme, hostname and port), not only the hostname.
 export const sameOrigin = (request) => {
   const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try { return new URL(origin).host === new URL(request.url).host; }
+  if (!origin) return false;
+  try { return new URL(origin).origin === new URL(request.url).origin; }
   catch { return false; }
 };
 
