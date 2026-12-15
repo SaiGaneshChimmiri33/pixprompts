@@ -65,7 +65,7 @@ a{color:var(--orange-text);font-weight:600}
 <p class="r"><button id="out">Sign out</button></p>
 </div></div>
 <script>
-var $=function(i){return document.getElementById(i)},tok=sessionStorage.getItem("t")||"",L=[],ed=-1,SUBS=[];
+var $=function(i){return document.getElementById(i)},tok="",L=[],ed=-1,SUBS=[];
 function msg(t,bad){$("msg").textContent=t;$("msg").style.color=bad?"#C23B00":"#0B6B3A"}
 function auth(){return{authorization:"Bearer "+tok}}
 function api(m,b){return fetch("/api/prompts"+(m==="GET"?"?all=1":""),{method:m,headers:Object.assign({"content-type":"application/json"},auth()),body:b?JSON.stringify(b):undefined})}
@@ -73,7 +73,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fmt(d){try{return new Date(d).toLocaleString()}catch(e){return d||""}}
 async function load(){
   var r=await api("GET");
-  if(r.status===401){sessionStorage.removeItem("t");tok="";$("login").classList.remove("hide");$("app").classList.add("hide");msg("Wrong password.",1);return}
+  if(r.status===401){tok="";$("login").classList.remove("hide");$("app").classList.add("hide");msg("Wrong password.",1);return}
   if(!r.ok){msg(r.status===404?"The API is not deployed yet (error 404). Deploy with Git or `wrangler pages deploy`, not drag-and-drop, so the functions folder is included.":r.status===500?"Server error (500). Check that the PIXPROMPTS KV binding and ADMIN_PASSWORD are set. See CLOUDFLARE_SETUP.md.":"Server error ("+r.status+").",1);return}
   var d=await r.json();L=d.prompts;
   if(!Array.isArray(L)){
@@ -94,9 +94,9 @@ async function persist(ok){
   var r=await api("PUT",{prompts:L});
   if(r.ok){msg(ok||"Saved. Live on the site within a minute.")}else{msg("Save failed ("+r.status+"). Check your password.",1)}return r.ok}
 function reset(){ed=-1;["t","c","x"].forEach(function(i){$(i).value=""});$("c1").value="#FFB6C9";$("c2").value="#8EC5FF";$("pub").checked=true;$("fh").textContent="Add a prompt";$("cancel").classList.add("hide");Array.prototype.forEach.call($("tools").querySelectorAll("input"),function(c){c.checked=false})}
-$("go").onclick=function(){tok=$("pw").value;sessionStorage.setItem("t",tok);load()};
+$("go").onclick=function(){tok=$("pw").value;$("pw").value="";load()};
 $("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
-$("out").onclick=function(){sessionStorage.removeItem("t");location.reload()};
+$("out").onclick=function(){tok="";location.reload()};
 $("cancel").onclick=reset;
 $("save").onclick=async function(){
   var sel=Array.prototype.filter.call($("tools").querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value});
