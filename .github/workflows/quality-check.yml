@@ -33,5 +33,7 @@ jobs:
         run: node scripts/test-same-origin.mjs
       - name: Test HTTPS transport security header
         run: node scripts/test-security-headers.mjs
+      - name: Test admin password storage
+        run: node scripts/test-admin-password-storage.mjs
       - name: Validate form and privacy safeguards
         run: node scripts/validate-forms.mjs
