@@ -2,7 +2,7 @@ name: Website quality checks
 
 on:
   push:
-    branches: ["main", "fix/**"]
+    branches: ["main", "fix/**", "security/**"]
   pull_request:
     branches: ["main"]
   workflow_dispatch:
@@ -31,5 +31,7 @@ jobs:
           done
       - name: Test origin validation
         run: node scripts/test-same-origin.mjs
+      - name: Test HTTPS transport security header
+        run: node scripts/test-security-headers.mjs
       - name: Validate form and privacy safeguards
         run: node scripts/validate-forms.mjs
