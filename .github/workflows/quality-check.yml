@@ -35,5 +35,7 @@ jobs:
         run: node scripts/test-security-headers.mjs
       - name: Test admin password storage
         run: node scripts/test-admin-password-storage.mjs
+      - name: Test prompt search debounce
+        run: node scripts/test-prompt-search-debounce.mjs
       - name: Validate form and privacy safeguards
         run: node scripts/validate-forms.mjs
