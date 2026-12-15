@@ -20,7 +20,7 @@ const call = (mod, request, env, ctx, params = {}) => {
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    const p = pathname.replace(/\\/+$/, "") || "/";
+    const p = pathname.replace(/\/+$/, "") || "/";
     let response;
 
     if (p === "/api/prompts") response = await call(prompts, request, env, ctx);
@@ -30,13 +30,13 @@ export default {
     else if (p === "/api/img") response = await call(imgUpload, request, env, ctx);
     else if (p === "/api/posts") response = await call(posts, request, env, ctx);
     else {
-      const m = /^\\/api\\/img\\/([^/]+)$/.exec(p);
+      const m = /^\/api\/img\/([^/]+)$/.exec(p);
       if (m) response = await call(imgGet, request, env, ctx, { name: decodeURIComponent(m[1]) });
       else if (p.startsWith("/api/")) response = new Response("not found", { status: 404 });
       else if (request.method === "GET" || request.method === "HEAD") {
         if (p === "/blog") response = await blogIndex(request, env);
         else {
-          const bm = /^\\/blog\\/([^/]+)$/.exec(p);
+          const bm = /^\/blog\/([^/]+)$/.exec(p);
           if (bm) {
             let slug = "";
             try { slug = decodeURIComponent(bm[1]); } catch { slug = ""; }
