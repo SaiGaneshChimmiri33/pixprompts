@@ -1,0 +1,35 @@
+name: Website quality checks
+
+on:
+  push:
+    branches: ["main", "fix/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate site and form safeguards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in ./*.js; do
+            [ -e "$file" ] || continue
+            node --input-type=module --check < "$file"
+          done
+      - name: Test origin validation
+        run: node scripts/test-same-origin.mjs
+      - name: Validate form and privacy safeguards
+        run: node scripts/validate-forms.mjs
