@@ -41,5 +41,7 @@ jobs:
         run: node scripts/test-heading-contrast.mjs
       - name: Test Gemini guide SEO and internal links
         run: node scripts/test-gemini-guide.mjs
+      - name: Test Christmas and New Year guide SEO and internal links
+        run: node scripts/test-seasonal-guide.mjs
       - name: Validate form and privacy safeguards
         run: node scripts/validate-forms.mjs
