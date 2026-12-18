@@ -1,197 +1,5 @@
 [
   {
-    "id": "x-ipl-csk",
-    "title": "Chennai Super Kings fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#FDB913",
-      "#1F3F8F"
-    ],
-    "text": "Turn my uploaded photo into a Chennai Super Kings (CSK) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Chennai stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-dc",
-    "title": "Delhi Capitals fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#17449B",
-      "#EF1B23"
-    ],
-    "text": "Turn my uploaded photo into a Delhi Capitals (DC) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Delhi stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-gt",
-    "title": "Gujarat Titans fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#1B2A4A",
-      "#C0A062"
-    ],
-    "text": "Turn my uploaded photo into a Gujarat Titans (GT) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Ahmedabad stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-kkr",
-    "title": "Kolkata Knight Riders fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#3A225D",
-      "#F2C14E"
-    ],
-    "text": "Turn my uploaded photo into a Kolkata Knight Riders (KKR) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Kolkata stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-lsg",
-    "title": "Lucknow Super Giants fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D62828",
-      "#1B4F9C"
-    ],
-    "text": "Turn my uploaded photo into a Lucknow Super Giants (LSG) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Lucknow stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-mi",
-    "title": "Mumbai Indians fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#004BA0",
-      "#D1AB3E"
-    ],
-    "text": "Turn my uploaded photo into a Mumbai Indians (MI) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Mumbai stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-pbks",
-    "title": "Punjab Kings fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D71920",
-      "#C9CED6"
-    ],
-    "text": "Turn my uploaded photo into a Punjab Kings (PBKS) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Punjab stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-rr",
-    "title": "Rajasthan Royals fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#EA1A85",
-      "#254AA5"
-    ],
-    "text": "Turn my uploaded photo into a Rajasthan Royals (RR) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Jaipur stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-rcb",
-    "title": "Royal Challengers Bengaluru fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D1171B",
-      "#1C1C1C"
-    ],
-    "text": "Turn my uploaded photo into a Royal Challengers Bengaluru (RCB) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Bengaluru stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-ipl-srh",
-    "title": "Sunrisers Hyderabad fan portrait",
-    "category": "IPL Teams",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#F26522",
-      "#1C1C1C"
-    ],
-    "text": "Turn my uploaded photo into a Sunrisers Hyderabad (SRH) fan portrait. Dress me in the team's official, latest IPL match jersey, with its real colours, crest and kit design. Show me standing in a packed Hyderabad stadium at night under bright floodlights while the crowd waves the team's flags. Cinematic sports-poster look, sharp focus, vibrant colours.",
-    "published": true
-  },
-  {
-    "id": "x-party-aap",
-    "title": "AAP supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#0B63B8",
-      "#7FC4F0"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Aam Aadmi Party (AAP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-party-bsp",
-    "title": "BSP supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#1C4FA0",
-      "#8EC5FF"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Bahujan Samaj Party (BSP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-party-bjp",
-    "title": "BJP supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#FF9933",
-      "#138808"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Bharatiya Janata Party (BJP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-party-cpim",
-    "title": "CPI(M) supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#D62828",
-      "#FFD166"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Communist Party of India (Marxist) (CPI(M)). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-party-inc",
-    "title": "INC supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#19AAED",
-      "#FF9933"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Indian National Congress (INC). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-party-npp",
-    "title": "NPP supporter portrait",
-    "category": "Political Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#1E6FD9",
-      "#F4B942"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the National People's Party (NPP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
     "id": "x-moment-1",
     "title": "Selfie with a fictional star batter",
     "category": "Cricket Moments",
@@ -309,42 +117,6 @@
       "#FF5A14"
     ],
     "text": "Turn my uploaded photo into a cinematic moment where I walk onto the pitch beside a fictional cricketer at sunset, long shadows, empty stands glowing in orange light. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
-  },
-  {
-    "id": "x-ap-jsp",
-    "title": "JSP supporter portrait",
-    "category": "Andhra Pradesh Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#E31E24",
-      "#FFB3B8"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Jana Sena Party (JSP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-ap-tdp",
-    "title": "TDP supporter portrait",
-    "category": "Andhra Pradesh Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#FFD500",
-      "#E4002B"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the Telugu Desam Party (TDP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
-    "published": true
-  },
-  {
-    "id": "x-ap-ysrcp",
-    "title": "YSRCP supporter portrait",
-    "category": "Andhra Pradesh Parties",
-    "tools": "ChatGPT, Gemini",
-    "colors": [
-      "#1B75BB",
-      "#00A651"
-    ],
-    "text": "Turn my uploaded photo into a fan-style supporter portrait themed around the YSR Congress Party (YSRCP). Show me smiling in a simple outfit in the party's well-known flag colours, standing in front of a generic open-air rally backdrop with waving party flags and a cheering crowd in warm evening light. Include the party's flag and logo as they are generally known. Do not include any real politician's face, and no slogans or written text. Keep it positive, respectful and not misleading.",
     "published": true
   },
   {
@@ -562,5 +334,17 @@
     ],
     "featured": true,
     "text": "Transform the person in my uploaded photo into an expressive watercolor-style illustration. Use delicate brush strokes, artistic colour washes, a textured paper feel, and a creative background. Retain recognisable facial features and the original pose while making the result painterly."
+  },
+  {
+    "id": "x-ipl-custom",
+    "title": "Custom cricket fan portrait",
+    "category": "Cricket Fans",
+    "tools": "ChatGPT, Gemini",
+    "colors": [
+      "#F4B942",
+      "#D95D39"
+    ],
+    "text": "Turn my uploaded photo into a lively cricket fan portrait celebrating [TEAM NAME] in [CITY]. Dress me in a casual fan jersey inspired by [PRIMARY COLOUR] and [SECONDARY COLOUR]. Do not copy official team kits, logos, crests, sponsor marks or trademarked designs. Place me in a packed cricket stadium at night under bright floodlights, with a cheering crowd and coordinated colour-themed flags in the background. Use cinematic sports-poster lighting, realistic fabric detail, sharp focus and vibrant but natural colours. Keep my face, identity, age, skin tone, pose and expression recognisable and unchanged. Avoid adding text, badges or misleading claims of official affiliation.\n\nColour inspiration: Chennai — canary yellow and royal blue; Mumbai — deep blue and gold; Bengaluru — royal red, black and gold; Kolkata — imperial purple and gold; Delhi — vibrant blue and crimson red; Hyderabad — sunrise orange and black; Rajasthan — pink and royal blue; Gujarat — navy blue and titanium silver; Lucknow — cyan, deep blue and orange accents; Punjab — crimson red and metallic silver. Choose the colours you prefer and replace the bracketed fields before generating.",
+    "published": true
   }
 ]
