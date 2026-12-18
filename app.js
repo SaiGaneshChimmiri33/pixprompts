@@ -2,7 +2,7 @@
 // page (#seed), then swaps in the live list from /api/prompts when it exists.
 (function () {
   var SUF = " Keep my face, features and the photo's original details unchanged. Aim for a natural, recognisable result; AI tools may still change some details.";
-  var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "IPL Teams": "🏏", "Political Parties": "🗳️", "Andhra Pradesh Parties": "🗳️", "Cricket Moments": "🏆", "Male Models": "👨", "Female Models": "👩", "Couple Prompts": "💞" };
+  var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "Cricket Fans": "🏏", "Cricket Moments": "🏆", "Male Models": "👨", "Female Models": "👩", "Couple Prompts": "💞" };
   var grid = document.getElementById("grid"), chips = document.getElementById("chips"), count = document.getElementById("count");
   var input = document.getElementById("q"), keep = document.getElementById("keepface");
   if (!grid) return;
@@ -22,9 +22,7 @@
   try { P = JSON.parse(document.getElementById("seed").textContent).map(norm); } catch (e) { P = []; }
   var BASE = P.slice(), EX = [];
   var NOTES = {
-    "Political Parties": "Fan-style visual themes for the six parties the Election Commission of India recognises as national parties, listed alphabetically. PixPrompts is not affiliated with or endorsing any party. Please don't use these images to mislead people or imply anyone's support.",
-    "Andhra Pradesh Parties": "Fan-style visual themes for the three Andhra Pradesh-based parties recognised by the Election Commission as state parties, listed alphabetically. National parties active in the state, such as BJP, INC and CPI(M), are under Political Parties. PixPrompts is not affiliated with or endorsing any party. Please don't use these images to mislead people or imply anyone's support.",
-    "IPL Teams": "Fan-style prompts based on each team's latest official jersey. PixPrompts is not affiliated with the IPL, the BCCI or any team.",
+    "Cricket Fans": "Customizable cricket fan portraits using colour inspiration without copying official team logos, crests or kit designs.",
     "Cricket Moments": "These use fictional cricketers, never real players or celebrities, so your photos stay respectful and safe to share."
   };
   var note = document.createElement("p"); note.className = "catnote"; note.hidden = true;
