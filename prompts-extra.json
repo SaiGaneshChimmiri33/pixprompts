@@ -9,7 +9,20 @@
       "#FF6A22"
     ],
     "text": "Turn my uploaded photo into a happy selfie of me standing next to a fictional star batter in a blue cricket jersey, both smiling, with a floodlit stadium blurred behind us. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-2",
@@ -21,7 +34,21 @@
       "#3B6FD8"
     ],
     "text": "Turn my uploaded photo into a scene where I shake hands with a fictional team captain at the centre of the pitch before the toss, golden afternoon light, crowd in the background. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "portrait",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-3",
@@ -33,7 +60,21 @@
       "#D62828"
     ],
     "text": "Turn my uploaded photo into a celebration moment where I stand with a fictional fast bowler, both with arms raised after a wicket, stadium lights and cheering fans behind us. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "festive",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-4",
@@ -45,7 +86,20 @@
       "#F4A300"
     ],
     "text": "Turn my uploaded photo into a moment where a fictional cricketer signs my cricket bat outside the stadium gate, fans and flags around us, warm evening light. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-5",
@@ -57,7 +111,20 @@
       "#B8860B"
     ],
     "text": "Turn my uploaded photo into a trophy ceremony where I stand next to a fictional cricket team holding a golden trophy, confetti falling, floodlights glowing. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-6",
@@ -69,7 +136,20 @@
       "#2E8B57"
     ],
     "text": "Turn my uploaded photo into a friendly dressing-room scene where I chat with a fictional cricketer, kit bags and jerseys on pegs, natural indoor light. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-7",
@@ -81,7 +161,20 @@
       "#E8480A"
     ],
     "text": "Turn my uploaded photo into an open-top bus victory parade where I ride beside a fictional cricketer, waving to a huge cheering crowd with flags and confetti. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-8",
@@ -93,7 +186,20 @@
       "#6A4FD8"
     ],
     "text": "Turn my uploaded photo into a batting practice scene where a fictional coach-style cricketer guides my grip in the nets, bright morning sun, dust in the air. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-9",
@@ -105,7 +211,20 @@
       "#5E5953"
     ],
     "text": "Turn my uploaded photo into a press-conference scene where I sit beside a fictional cricketer at a table with microphones, camera flashes and a plain blue backdrop. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-moment-10",
@@ -117,7 +236,22 @@
       "#FF5A14"
     ],
     "text": "Turn my uploaded photo into a cinematic moment where I walk onto the pitch beside a fictional cricketer at sunset, long shadows, empty stands glowing in orange light. The cricketer is a fictional, original-looking person, not any real player or celebrity. Keep the photo realistic.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket moments",
+      "lighting",
+      "cinematic",
+      "cricket",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-guide-family-reunion",
@@ -129,7 +263,23 @@
       "#6D8B74"
     ],
     "text": "Create a natural, heartfelt family portrait from the people in my uploaded photo. Arrange everyone comfortably in a softly lit home or garden setting, with relaxed expressions and a sense of closeness. Preserve each person's recognisable facial features, age, skin tone, hairstyle and body proportions. Keep the relationships and number of people unchanged. Use warm daylight, gentle colours and realistic skin texture. Do not add or remove relatives, invent accessories or make everyone look identical.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "family",
+      "people",
+      "portrait",
+      "photo editing",
+      "identity preservation",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-couple-golden-hour",
@@ -141,7 +291,22 @@
       "#A65A42"
     ],
     "text": "Edit our uploaded couple photo into a relaxed golden-hour portrait. Keep both people recognisable, with their original facial features, skin tones, hairstyles and natural expressions. Use soft late-afternoon sunlight, a subtle warm glow and a gently blurred outdoor background. Preserve our pose and the way we are standing together. Keep the result believable, with natural shadows and realistic skin texture; avoid heavy beauty filters or exaggerated romantic effects.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "couples",
+      "lighting",
+      "people",
+      "portrait",
+      "identity preservation",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-graduation",
@@ -153,7 +318,20 @@
       "#263B5B"
     ],
     "text": "Turn my uploaded graduation photo into a polished keepsake portrait. Preserve my face, expression, skin tone, hairstyle, body proportions, graduation gown and any visible certificate or cap details. Improve the lighting gently and place me in a softly focused campus setting with natural daylight. Keep the scene proud but understated, like a real photograph from graduation day. Do not invent a university logo, award, degree title or text.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "celebrations",
+      "festive",
+      "portrait",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-pet-portrait",
@@ -165,7 +343,22 @@
       "#607D8B"
     ],
     "text": "Create a charming photographic portrait of the pet in my uploaded image. Keep the animal's species, coat colour, markings, eye colour, face shape, ear shape and distinctive features recognisable. Use soft window light, a simple uncluttered background and a natural camera perspective. Keep the pet's expression and proportions realistic. Do not add extra limbs, change its markings or turn it into a different breed.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "pets",
+      "portrait",
+      "photo editing",
+      "soft lighting",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-monsoon-street",
@@ -177,7 +370,18 @@
       "#3F555D"
     ],
     "text": "Give my street photo a cinematic monsoon atmosphere while keeping the original buildings, people, vehicles and composition recognisable. Add a light wet sheen to the road, soft reflections from existing lights and a gentle overcast mood. Keep rain believable and avoid dramatic flooding or storm damage. Preserve natural perspective, readable details and realistic colours. The final image should feel like a quiet scene photographed just after a shower.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cinematic",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-travel-postcard",
@@ -189,7 +393,20 @@
       "#5A8790"
     ],
     "text": "Turn my uploaded travel photo into an elegant modern postcard-style image. Preserve the actual place, people, landmarks and overall composition rather than replacing the destination with a generic scene. Improve light and colour gently, add a subtle film-like finish and leave clean negative space near one edge for me to add a location caption later. Do not generate fake signage, misspell place names or add text to the image.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "travel",
+      "vintage",
+      "photo editing",
+      "social media"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-professional-headshot",
@@ -201,7 +418,22 @@
       "#263B4A"
     ],
     "text": "Create a clean professional headshot from my uploaded photo for a work profile. Keep my identity, facial structure, age, skin tone, hairstyle and natural expression recognisable. Use soft even lighting, a simple neutral background and neat but realistic clothing adjustments only if needed. Frame the head and shoulders with comfortable space above the head. Avoid changing my face, over-smoothing skin, adding fake company logos or making the result look like an artificial beauty filter.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "professional",
+      "portrait",
+      "photo editing",
+      "social media",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-product-studio",
@@ -213,7 +445,22 @@
       "#A5B4A2"
     ],
     "text": "Create a clean studio-style product photograph using the item in my uploaded image. Keep the product's real shape, proportions, colour, material, packaging, label and visible brand details unchanged. Place it on a simple complementary surface with soft directional studio lighting and a natural contact shadow. Use a tidy background with enough space around the product. Do not invent features, rewrite label text, add accessories or alter the logo.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "product photography",
+      "product",
+      "portrait",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-food-cafe",
@@ -225,7 +472,21 @@
       "#6E4938"
     ],
     "text": "Improve my food photo with the warmth and clarity of a good café menu photograph. Keep the actual dish, ingredients, serving size, plate and table setting faithful to the original. Use soft side lighting, natural appetising colours and a gentle background blur while keeping the food itself in focus. Avoid adding ingredients, changing portion sizes, creating unrealistic shine or making the dish look unlike what was served.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "food photography",
+      "food",
+      "pets",
+      "portrait",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-festival-lanterns",
@@ -237,7 +498,22 @@
       "#7B3F32"
     ],
     "text": "Give my uploaded celebration photo a warm festive-evening atmosphere. Preserve every person's identity, clothing, pose and expression. Add a few tasteful warm lights or softly glowing lamps in the background, keeping decorations culturally respectful and appropriate to the scene. Balance the warm highlights with natural skin tones and realistic shadows. Keep the people as the focus and avoid clutter, invented religious symbols or excessive sparkle.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "festival",
+      "lighting",
+      "festive",
+      "portrait",
+      "identity preservation",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-photo-restoration",
@@ -249,7 +525,22 @@
       "#6B6257"
     ],
     "text": "Carefully restore the uploaded old photograph. Reduce visible dust, scratches, fading and colour casts while preserving the original people, facial features, expressions, clothing, age, pose and background details. Keep the historical character of the image and avoid making faces look newly generated. Do not colourise a black-and-white photo unless I ask. Do not add missing objects or guess details that are not visible; keep uncertain areas subtle and faithful.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "photo restoration",
+      "people",
+      "restoration",
+      "portrait",
+      "identity preservation",
+      "realistic"
+    ],
+    "promptType": "Image generation",
+    "referencePhoto": "not-needed",
+    "aspectRatio": null,
+    "tips": [
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "x-guide-watercolour",
@@ -261,7 +552,22 @@
       "#E6B7A5"
     ],
     "text": "Transform my uploaded photo into a delicate hand-painted watercolour illustration. Keep the people, pets or main subject recognisable, preserving their pose, silhouette, clothing and important details. Use translucent washes, gentle pigment blooms, fine paper texture and a restrained natural palette. Let the background simplify softly without losing the original scene's meaning. Avoid thick cartoon outlines, plastic-looking effects or changing the subject's identity.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "art styles",
+      "illustration",
+      "pets",
+      "portrait",
+      "photo editing"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "showcase-cinematic-portrait",
@@ -273,7 +579,23 @@
       "#E7A46E"
     ],
     "featured": true,
-    "text": "Create a cinematic portrait of the person in my uploaded photo with natural directional lighting, shallow depth of field, and a warm, professional look. Use a softly blurred outdoor background, realistic skin texture, and natural proportions. Preserve the person's identity and expression."
+    "text": "Create a cinematic portrait of the person in my uploaded photo with natural directional lighting, shallow depth of field, and a warm, professional look. Use a softly blurred outdoor background, realistic skin texture, and natural proportions. Preserve the person's identity and expression.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cinematic",
+      "professional",
+      "portrait",
+      "photo editing",
+      "identity preservation",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   },
   {
     "id": "showcase-traditional-indian",
@@ -285,7 +607,20 @@
       "#E7A46E"
     ],
     "featured": true,
-    "text": "Create a traditional Indian portrait of the person in my uploaded photo, with elegant ethnic wear, tasteful jewellery, a graceful pose, and a vibrant cultural background. Use warm natural light and rich festive colours while preserving the person's identity and natural facial details."
+    "text": "Create a traditional Indian portrait of the person in my uploaded photo, with elegant ethnic wear, tasteful jewellery, a graceful pose, and a vibrant cultural background. Use warm natural light and rich festive colours while preserving the person's identity and natural facial details.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "portraits",
+      "festive",
+      "portrait",
+      "photo editing"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "showcase-couple-photography",
@@ -297,7 +632,21 @@
       "#D7B18F"
     ],
     "featured": true,
-    "text": "Create a romantic couple photograph using the people in my reference photo. Capture a natural candid moment, warm expressions, coordinated outfits, and a beautiful outdoor background at golden hour. Show both people together in one complete image, with natural proportions and unobstructed faces."
+    "text": "Create a romantic couple photograph using the people in my reference photo. Capture a natural candid moment, warm expressions, coordinated outfits, and a beautiful outdoor background at golden hour. Show both people together in one complete image, with natural proportions and unobstructed faces.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "couples",
+      "lighting",
+      "people",
+      "portrait",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "showcase-festival-celebrations",
@@ -309,7 +658,21 @@
       "#E98C37"
     ],
     "featured": true,
-    "text": "Create a joyful Indian festival portrait of the person in my uploaded photo. Include elegant traditional clothing, glowing festive lights, warm golden tones, and a lively celebratory atmosphere. Keep the person's face, hands, outfit details, and proportions natural and realistic."
+    "text": "Create a joyful Indian festival portrait of the person in my uploaded photo. Include elegant traditional clothing, glowing festive lights, warm golden tones, and a lively celebratory atmosphere. Keep the person's face, hands, outfit details, and proportions natural and realistic.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "festival",
+      "festive",
+      "portrait",
+      "photo editing",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "showcase-professional-headshots",
@@ -321,7 +684,21 @@
       "#B7C6D0"
     ],
     "featured": true,
-    "text": "Create a polished professional headshot of the person in my uploaded photo. Use a clean neutral background, modern business attire, flattering soft studio lighting, and a confident approachable expression. Keep facial identity, realistic skin texture, and natural proportions accurate."
+    "text": "Create a polished professional headshot of the person in my uploaded photo. Use a clean neutral background, modern business attire, flattering soft studio lighting, and a confident approachable expression. Keep facial identity, realistic skin texture, and natural proportions accurate.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "professional",
+      "portrait",
+      "photo editing",
+      "soft lighting",
+      "realistic"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "showcase-artistic-illustrations",
@@ -333,7 +710,21 @@
       "#A7C6D8"
     ],
     "featured": true,
-    "text": "Transform the person in my uploaded photo into an expressive watercolor-style illustration. Use delicate brush strokes, artistic colour washes, a textured paper feel, and a creative background. Retain recognisable facial features and the original pose while making the result painterly."
+    "text": "Transform the person in my uploaded photo into an expressive watercolor-style illustration. Use delicate brush strokes, artistic colour washes, a textured paper feel, and a creative background. Retain recognisable facial features and the original pose while making the result painterly.",
+    "creator": "PixPrompts Team",
+    "tags": [
+      "art styles",
+      "illustration",
+      "portrait",
+      "photo editing",
+      "identity preservation"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt."
+    ]
   },
   {
     "id": "x-ipl-custom",
@@ -345,6 +736,24 @@
       "#D95D39"
     ],
     "text": "Turn my uploaded photo into a lively cricket fan portrait celebrating [TEAM NAME] in [CITY]. Dress me in a casual fan jersey inspired by [PRIMARY COLOUR] and [SECONDARY COLOUR]. Do not copy official team kits, logos, crests, sponsor marks or trademarked designs. Place me in a packed cricket stadium at night under bright floodlights, with a cheering crowd and coordinated colour-themed flags in the background. Use cinematic sports-poster lighting, realistic fabric detail, sharp focus and vibrant but natural colours. Keep my face, identity, age, skin tone, pose and expression recognisable and unchanged. Avoid adding text, badges or misleading claims of official affiliation.\n\nColour inspiration: Chennai — canary yellow and royal blue; Mumbai — deep blue and gold; Bengaluru — royal red, black and gold; Kolkata — imperial purple and gold; Delhi — vibrant blue and crimson red; Hyderabad — sunrise orange and black; Rajasthan — pink and royal blue; Gujarat — navy blue and titanium silver; Lucknow — cyan, deep blue and orange accents; Punjab — crimson red and metallic silver. Choose the colours you prefer and replace the bracketed fields before generating.",
-    "published": true
+    "published": true,
+    "creator": "PixPrompts Team",
+    "tags": [
+      "cricket fans",
+      "lighting",
+      "cinematic",
+      "cricket",
+      "portrait",
+      "photo editing",
+      "identity preservation"
+    ],
+    "promptType": "Photo editing",
+    "referencePhoto": "required",
+    "aspectRatio": null,
+    "tips": [
+      "Upload a clear reference photo before using this prompt.",
+      "Replace the bracketed placeholders before generating.",
+      "Keep the preservation instructions in place for a more faithful result."
+    ]
   }
 ]
