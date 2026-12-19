@@ -5,7 +5,8 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const [homepage, app] = await Promise.all([read("index.html"), read("app.js")]);
 
 assert.match(homepage, /<select id="tool-filter"[^>]*aria-label="Filter prompts by AI tool"/, "Prompt library must expose an accessible AI tool filter.");
-for (const tool of ["All tools", "ChatGPT", "Gemini", "Midjourney"]) {
+assert.ok(homepage.includes('<option value="All">All tools</option>'), "Missing All tools option.");
+for (const tool of ["ChatGPT", "Gemini", "Midjourney"]) {
   assert.ok(homepage.includes('<option value="' + tool + '"'), "Missing AI tool option: " + tool);
 }
 assert.match(app, /toolFilter\.addEventListener\("change"/, "Changing the tool filter must update the prompt list.");
