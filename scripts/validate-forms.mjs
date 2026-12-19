@@ -24,5 +24,5 @@ for (const [name, page] of Object.entries({contact:contactPage,privacy,terms,dis
 }
 assert.match(sitemap, /<urlset/, "Sitemap URL set is missing.");
 assert.match(sitemap, /<loc>https:\/\/pixprompts\.com\/contact<\/loc><lastmod>2026-12-15/, "Contact sitemap date must match the page update.");
-assert.match(sitemap, /<loc>https:\/\/pixprompts\.com\/privacy<\/loc><lastmod>2026-12-15/, "Privacy sitemap date must match the page update.");
+assert.match(sitemap, /<loc>https:\/\/pixprompts\.com\/privacy<\/loc><lastmod>2026-12-18/, "Privacy sitemap date must match the page update.");
 console.log("PixPrompts form, consent, privacy and sitemap checks passed.");
