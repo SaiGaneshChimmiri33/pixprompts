@@ -495,3 +495,13 @@ body{line-height:1.6}
   .pb h3 { font-size:1.12rem; }
   .ptxt { font-size:.9rem; padding:13px; }
 }
+
+
+/* Prompt metadata: compact tags and factual detail labels */
+.prompt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.prompt-tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--mute);font-size:.68rem;line-height:1.2;background:var(--paper)}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;color:var(--mute);font-size:.7rem;line-height:1.35}
+.card-meta span+span:before{content:"·";margin-right:8px}
+.dialog-details{display:grid;gap:5px;margin:0 0 14px;color:var(--mute);font-size:.84rem}
+.dialog-details p{margin:0}
+.dialog-tips{margin:12px 0 0;padding:12px 14px;background:var(--paper);border-radius:12px;color:var(--body);font-size:.86rem}

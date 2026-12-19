@@ -4,10 +4,10 @@
   var SUF = " Keep my face, features and the photo's original details unchanged. Aim for a natural, recognisable result; AI tools may still change some details.";
   var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "Cricket Fans": "🏏", "Cricket Moments": "🏆", "Male Models": "👨", "Female Models": "👩", "Couple Prompts": "💞" };
   var grid = document.getElementById("grid"), chips = document.getElementById("chips"), count = document.getElementById("count");
-  var input = document.getElementById("q"), keep = document.getElementById("keepface"), toolFilter = document.getElementById("tool-filter");
+  var input = document.getElementById("q"), keep = document.getElementById("keepface"), toolFilter = document.getElementById("tool-filter"), photoFilter = document.getElementById("photo-filter");
   if (!grid) return;
 
-  var P = [], cats = ["All"], cur = "All", q = "", selectedTool = "All", favoritesOnly = false;
+  var P = [], cats = ["All"], cur = "All", q = "", selectedTool = "All", selectedPhoto = "All", favoritesOnly = false;
   var favoriteKey = "pixprompts-favorites-v1", favorites = {};
   try { favorites = JSON.parse(localStorage.getItem(favoriteKey) || "{}") || {}; } catch (e) { favorites = {}; }
   function saveFavorites() { try { localStorage.setItem(favoriteKey, JSON.stringify(favorites)); } catch (e) {} }
@@ -15,10 +15,10 @@
   var modal = document.createElement("dialog");
   modal.className = "prompt-dialog";
   modal.setAttribute("aria-labelledby", "prompt-dialog-title");
-  modal.innerHTML = '<div class="prompt-dialog-head"><div><p class="eyebrow">Full prompt</p><h2 id="prompt-dialog-title"></h2></div><button type="button" class="dialog-close" aria-label="Close prompt">×</button></div><p class="dialog-category"></p><div class="dialog-copy"></div><div class="dialog-actions"><button type="button" class="copy dialog-copy-btn">Copy prompt</button><button type="button" class="btn btn-line dialog-close-btn">Close</button></div>';
+  modal.innerHTML = '<div class="prompt-dialog-head"><div><p class="eyebrow">Full prompt</p><h2 id="prompt-dialog-title"></h2></div><button type="button" class="dialog-close" aria-label="Close prompt">×</button></div><p class="dialog-category"></p><div class="dialog-details"></div><div class="dialog-copy"></div><p class="dialog-tips" hidden></p><div class="dialog-actions"><button type="button" class="copy dialog-copy-btn">Copy prompt</button><button type="button" class="btn btn-line dialog-close-btn">Close</button></div>';
   document.body.appendChild(modal);
   var activePrompt = null;
-  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, featured: !!x.featured }; }
+  function norm(x) { return { id: x.id || slug(x.title || "prompt"), title: x.title, category: x.category, tools: x.tools || "All tools", colors: x.colors || ["#FFB6C9", "#8EC5FF"], text: x.text, featured: !!x.featured, creator: x.creator || "PixPrompts Team", tags: Array.isArray(x.tags) ? x.tags : [x.category], promptType: x.promptType || "Photo editing", referencePhoto: x.referencePhoto || "not-specified", aspectRatio: x.aspectRatio || null, tips: Array.isArray(x.tips) ? x.tips : [] }; }
   try { P = JSON.parse(document.getElementById("seed").textContent).map(norm); } catch (e) { P = []; }
   var BASE = P.slice(), EX = [];
   var NOTES = {
@@ -55,6 +55,7 @@
   function drawChips() {
     chips.innerHTML = cats.map(function (c) { return '<button type="button" class="chip" aria-pressed="' + (c === cur) + '" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
   }
+  function tagMarkup(p) { return '<div class="prompt-tags" aria-label="Prompt tags">' + (p.tags || []).map(function (tag) { return '<span class="prompt-tag">#' + esc(tag) + '</span>'; }).join("") + '</div>'; }
   function card(p, i) {
     return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '">' +
       (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i>" +
@@ -65,8 +66,8 @@
   }
   function render() {
     var list = P.map(function (p, i) { return [p, i]; }).filter(function (x) {
-      var p = x[0], t = (p.title + " " + p.category + " " + p.tools + " " + p.text).toLowerCase();
-      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p)) && (selectedTool === "All" || p.tools === "All tools" || p.tools.split(",").some(function (tool) { return tool.trim() === selectedTool; }));
+      var p = x[0], t = (p.title + " " + p.category + " " + p.tools + " " + p.text + " " + (p.tags || []).join(" ") + " " + p.promptType + " " + (p.aspectRatio || "")).toLowerCase();
+      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p)) && (selectedTool === "All" || p.tools === "All tools" || p.tools.split(",").some(function (tool) { return tool.trim() === selectedTool; })) && (selectedPhoto === "All" || p.referencePhoto === selectedPhoto);
     }).sort(function (a, b) { return (b[0].featured ? 1 : 0) - (a[0].featured ? 1 : 0); });
     note.textContent = NOTES[cur] || ""; note.hidden = !NOTES[cur];
     count.textContent = list.length + (list.length === 1 ? " prompt" : " prompts");
@@ -109,6 +110,9 @@
     modal.querySelector("#prompt-dialog-title").textContent = item.title;
     modal.querySelector(".dialog-category").textContent = item.category + " · " + item.tools;
     modal.querySelector(".dialog-copy").textContent = item.text;
+    var details = modal.querySelector(".dialog-details");
+    details.innerHTML = '<p><strong>Published by:</strong> ' + esc(item.creator) + '</p><p><strong>Type:</strong> ' + esc(item.promptType) + '</p><p><strong>Reference photo:</strong> ' + (item.referencePhoto === "required" ? "Required" : "Not required") + '</p><p><strong>Aspect ratio:</strong> ' + esc(item.aspectRatio || "Not specified in prompt") + '</p>' + tagMarkup(item);
+    var tips = modal.querySelector(".dialog-tips"); tips.textContent = (item.tips || []).join(" "); tips.hidden = !item.tips || !item.tips.length;
     if (!modal.open) modal.showModal();
   }
   modal.addEventListener("click", function (e) {
@@ -156,6 +160,7 @@
   if (favoritesToggle) favoritesToggle.addEventListener("click", function () { favoritesOnly = !favoritesOnly; render(); });
   chips.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.c; drawChips(); render(); });
   if (toolFilter) toolFilter.addEventListener("change", function () { selectedTool = toolFilter.value; render(); });
+  if (photoFilter) photoFilter.addEventListener("change", function () { selectedPhoto = photoFilter.value; render(); });
   var searchTimer;
   input.addEventListener("input", function (e) {
     q = e.target.value.trim().toLowerCase();
