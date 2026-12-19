@@ -50,7 +50,8 @@
   }
   function card(p, i) {
     return '<article class="pcard"><div class="sw" style="--c1:' + p.colors[0] + ";--c2:" + p.colors[1] + '">' +
-      (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i></div>" +
+      (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i>" +
+      (p.id === "seed2" ? '<div class="before-after" role="button" tabindex="0" aria-label="Golden hour portrait comparison. Hover to see the after image, or tap to toggle on touch screens." aria-pressed="false"><img class="compare-before" src="/assets/images/compare/golden-hour-before(1).webp" alt="Before: portrait with soft, cooler, muted lighting" width="600" height="800" loading="lazy" decoding="async"><img class="compare-after" src="/assets/images/compare/golden-hour-after(1).webp" alt="After: same portrait with warm golden-hour light and richer colour" width="600" height="800" loading="lazy" decoding="async"><span class="compare-label compare-before-label">Before</span><span class="compare-label compare-after-label">After</span><span class="compare-hint">Hover or tap to compare</span></div>' : '') + "</div>" +
       '<div class="pb"><div class="card-title-row"><h3>' + esc(p.title) + '</h3><button type="button" class="favorite' + (isFavorite(p) ? ' is-favorite' : '') + '" data-i="' + i + '" aria-label="' + (isFavorite(p) ? 'Remove from' : 'Add to') + ' favourites" aria-pressed="' + isFavorite(p) + '">' + (isFavorite(p) ? '♥' : '♡') + '</button></div><p class="ptxt">' + esc(p.text) + "</p>" +
       '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" href="#" data-i="' + i + '">Open in ChatGPT</a>' : "") + "</div>" +
       '<div class="card-actions"><button type="button" class="view-prompt" data-i="' + i + '">View full prompt</button><button type="button" class="copy" data-i="' + i + '">Copy prompt</button></div></div></article>';
@@ -105,6 +106,12 @@
     if (copyButton && activePrompt) copyText(promptText(activePrompt)).then(function () { copyButton.textContent = "Copied ✓"; copyButton.classList.add("ok"); toast(); setTimeout(function () { copyButton.textContent = "Copy prompt"; copyButton.classList.remove("ok"); }, 1600); }).catch(function () { copyButton.textContent = "Copy not available"; });
   });
   grid.addEventListener("click", function (e) {
+    var comparison = e.target.closest(".before-after");
+    if (comparison) {
+      comparison.classList.toggle("is-after");
+      comparison.setAttribute("aria-pressed", comparison.classList.contains("is-after") ? "true" : "false");
+      return;
+    }
     var favorite = e.target.closest(".favorite");
     if (favorite) {
       var favItem = P[+favorite.dataset.i];
@@ -125,6 +132,14 @@
       b.textContent = "Copied ✓"; b.classList.add("ok"); toast();
       setTimeout(function () { b.textContent = "Copy prompt"; b.classList.remove("ok"); }, 1600);
     }).catch(function () { b.textContent = "Press and hold to copy"; });
+  });
+  grid.addEventListener("keydown", function (e) {
+    var comparison = e.target.closest(".before-after");
+    if (comparison && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      comparison.classList.toggle("is-after");
+      comparison.setAttribute("aria-pressed", comparison.classList.contains("is-after") ? "true" : "false");
+    }
   });
   var favoritesToggle = document.getElementById("favorites-toggle");
   if (favoritesToggle) favoritesToggle.addEventListener("click", function () { favoritesOnly = !favoritesOnly; render(); });
