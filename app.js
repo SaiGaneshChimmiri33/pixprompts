@@ -41,7 +41,14 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function chatOk(t) { return t.indexOf("ChatGPT") > -1 || t === "All tools"; }
+  function primaryTool(t) {
+    if (!t || t === "All tools") return "ChatGPT";
+    var tools = t.split(",").map(function (v) { return v.trim(); });
+    return tools[0] || "ChatGPT";
+  }
+  function toolUrl(t) {
+    return { "ChatGPT": "https://chatgpt.com/", "Gemini": "https://gemini.google.com/app", "Midjourney": "https://www.midjourney.com/", "Meta AI": "https://www.meta.ai/" }[t] || "https://chatgpt.com/";
+  }
   function setCats() { cats = ["All"].concat(P.map(function (p) { return p.category; }).filter(function (v, i, a) { return a.indexOf(v) === i; })); }
   function stats() { var a = document.getElementById("n1"), b = document.getElementById("n2"); if (a) a.textContent = P.length; if (b) b.textContent = cats.length - 1; }
 
@@ -53,7 +60,7 @@
       (p.featured ? '<span class="featured-tag">✦ Featured</span>' : '') + '<span class="tag">' + esc(p.category) + "</span><i aria-hidden=\"true\">" + (IC[p.category] || "🎨") + "</i>" +
       (p.id === "seed2" ? '<div class="before-after" role="button" tabindex="0" aria-label="Golden hour portrait comparison. Hover to see the after image, or tap to toggle on touch screens." aria-pressed="false"><img class="compare-before" src="/assets/images/compare/golden-hour-before(1).webp" alt="Before: portrait with soft, cooler, muted lighting" width="600" height="800" loading="lazy" decoding="async"><img class="compare-after" src="/assets/images/compare/golden-hour-after(1).webp" alt="After: same portrait with warm golden-hour light and richer colour" width="600" height="800" loading="lazy" decoding="async"><span class="compare-label compare-before-label">Before</span><span class="compare-label compare-after-label">After</span><span class="compare-hint">Hover or tap to compare</span></div>' : '') + "</div>" +
       '<div class="pb"><div class="card-title-row"><h3>' + esc(p.title) + '</h3><button type="button" class="favorite' + (isFavorite(p) ? ' is-favorite' : '') + '" data-i="' + i + '" aria-label="' + (isFavorite(p) ? 'Remove from' : 'Add to') + ' favourites" aria-pressed="' + isFavorite(p) + '">' + (isFavorite(p) ? '♥' : '♡') + '</button></div><p class="ptxt">' + esc(p.text) + "</p>" +
-      '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + (chatOk(p.tools) ? '<a class="open" href="#" data-i="' + i + '">Open in ChatGPT</a>' : "") + "</div>" +
+      '<div class="prow"><span class="tools">' + esc(p.tools) + "</span>" + ('<a class="open" href="#" data-i="' + i + '">Open in ' + esc(primaryTool(p.tools)) + '</a>') + "</div>" +
       '<div class="card-actions"><button type="button" class="view-prompt" data-i="' + i + '">View full prompt</button><button type="button" class="copy" data-i="' + i + '">Copy prompt</button></div></div></article>';
   }
   function render() {
@@ -92,7 +99,11 @@
     return ok ? Promise.resolve() : Promise.reject(new Error("Clipboard copy was not permitted"));
   }
 
-  function promptText(item) { return item.text + (keep.checked ? SUF : ""); }
+  function promptText(item) {
+    if (!keep.checked) return item.text;
+    var alreadyPreservesIdentity = /\b(?:keep|preserve|retain)\b.{0,90}\b(?:face|identity|facial features|features)\b.{0,70}\b(?:unchanged|same|accurate|recognisable|recognizable|preserved)\b/i.test(item.text);
+    return item.text + (alreadyPreservesIdentity ? "" : SUF);
+  }
   function showPrompt(item) {
     activePrompt = item;
     modal.querySelector("#prompt-dialog-title").textContent = item.title;
@@ -124,7 +135,7 @@
     if (open) {
       e.preventDefault();
       var item = P[+open.dataset.i];
-      if (item) window.open("https://chatgpt.com/?q=" + encodeURIComponent(promptText(item)), "_blank", "noopener");
+      if (item) { var target = primaryTool(item.tools); var url = toolUrl(target); if (target === "ChatGPT") url += "?q=" + encodeURIComponent(promptText(item)); window.open(url, "_blank", "noopener"); }
       return;
     }
     var b = e.target.closest(".copy"); if (!b) return;
