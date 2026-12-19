@@ -23,6 +23,19 @@ for (const [name, page] of Object.entries({contact:contactPage,privacy,terms,dis
   assert.doesNotMatch(page, /adsbygoogle\.js/, "AdSense loader must not appear on " + name + " page.");
 }
 assert.match(sitemap, /<urlset/, "Sitemap URL set is missing.");
-assert.match(sitemap, /<loc>https:\/\/pixprompts\.com\/contact<\/loc><lastmod>2026-12-15/, "Contact sitemap date must match the page update.");
-assert.match(sitemap, /<loc>https:\/\/pixprompts\.com\/privacy<\/loc><lastmod>2026-12-15/, "Privacy sitemap date must match the page update.");
+const sitemapDate = (page, label) => {
+  const match = page.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/);
+  assert.ok(match, label + " page must declare dateModified.");
+  return match[1];
+};
+const assertSitemapDate = (path, page, label) => {
+  const date = sitemapDate(page, label);
+  assert.match(
+    sitemap,
+    new RegExp("<loc>https://pixprompts\\.com/" + path + "</loc><lastmod>" + date + "</lastmod>"),
+    label + " sitemap date must match the page dateModified."
+  );
+};
+assertSitemapDate("contact", contactPage, "Contact");
+assertSitemapDate("privacy", privacy, "Privacy");
 console.log("PixPrompts form, consent, privacy and sitemap checks passed.");
