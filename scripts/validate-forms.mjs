@@ -14,7 +14,7 @@ assert.match(contactApi, /rateLimit\(request/, "Contact endpoint must retain rat
 assert.match(subscribeApi, /sameOrigin\(request\)/, "Newsletter endpoint must validate request origin.");
 assert.match(subscribeApi, /f\.consent\s*!==\s*"yes"/, "Newsletter endpoint must enforce explicit consent.");
 assert.match(subscribeApi, /rateLimit\(request/, "Newsletter endpoint must retain rate limiting.");
-assert.match(homepage, /name="consent"\s+value="yes"\s+required/, "Homepage must show a required, unchecked consent checkbox.");
+assert.doesNotMatch(homepage, /action="\/api\/subscribe"|name="email"[^>]*type="email"/i, "Homepage must not collect newsletter signups until automated delivery is active.");
 assert.doesNotMatch(homepage, /Unsubscribe anytime|every week/i, "Signup copy must not promise unavailable email behavior.");
 assert.match(privacy, /up to 180 days/i, "Privacy policy must disclose contact message retention.");
 assert.match(privacy, /no automated newsletter emails are sent/i, "Privacy policy must disclose current email behavior.");
