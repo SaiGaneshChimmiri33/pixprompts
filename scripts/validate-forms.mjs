@@ -24,7 +24,7 @@ for (const [name, page] of Object.entries({contact:contactPage,privacy,terms,dis
 }
 assert.match(sitemap, /<urlset/, "Sitemap URL set is missing.");
 const sitemapDate = (page, label) => {
-  const match = page.match(/"dateModified":"(\\d{4}-\\d{2}-\\d{2})"/);
+  const match = page.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/);
   assert.ok(match, label + " page must declare dateModified.");
   return match[1];
 };
