@@ -111,7 +111,7 @@
     modal.querySelector(".dialog-category").textContent = item.category + " · " + item.tools;
     modal.querySelector(".dialog-copy").textContent = item.text;
     var details = modal.querySelector(".dialog-details");
-    details.innerHTML = '<p><strong>Published by:</strong> ' + esc(item.creator) + '</p><p><strong>Type:</strong> ' + esc(item.promptType) + '</p><p><strong>Reference photo:</strong> ' + (item.referencePhoto === "required" ? "Required" : "Not required") + '</p><p><strong>Aspect ratio:</strong> ' + esc(item.aspectRatio || "Not specified in prompt") + '</p>' + (item.tags || []).length ? '<div class="prompt-tags">' + item.tags.map(function(tag){return '<span class="prompt-tag">#'+esc(tag)+'</span>';}).join("") + '</div>' : "";
+    details.innerHTML = '<p><strong>Published by:</strong> ' + esc(item.creator) + '</p><p><strong>Type:</strong> ' + esc(item.promptType) + '</p><p><strong>Reference photo:</strong> ' + (item.referencePhoto === "required" ? "Required" : "Not required") + '</p><p><strong>Aspect ratio:</strong> ' + esc(item.aspectRatio || "Not specified in prompt") + '</p>' + tagMarkup(item);
     var tips = modal.querySelector(".dialog-tips"); tips.textContent = (item.tips || []).join(" "); tips.hidden = !item.tips || !item.tips.length;
     if (!modal.open) modal.showModal();
   }
