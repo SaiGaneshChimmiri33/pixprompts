@@ -22,4 +22,4 @@ assert.match(app, /alreadyPreservesIdentity/, "Copy must avoid duplicating exist
 for (const category of ["IPL Teams", "Political Parties", "Andhra Pradesh Parties", "Cricket Moments"]) assert.ok(!homepage.includes('data-c="' + category + '"'), "Empty category must not be shown: " + category);
 assert.ok(!homepage.includes(">Prompt copied</div>"), "Hero must not imply a copy action happened before interaction.");
 assert.ok(!homepage.includes("No automated emails are sent yet"), "Signup must not collect addresses before email delivery is active.");
-assert.ok(!homepage.includes("saiganeshchimmiri2003@gmail.com"), "Personal email must not appear in the public footer.");
+assert.ok(homepage.includes('mailto:saiganeshchimmiri2003@gmail.com'), "The confirmed public PixPrompts contact email must appear in the footer.");
