@@ -37,6 +37,8 @@ jobs:
         run: node scripts/test-admin-password-storage.mjs
       - name: Test prompt search debounce
         run: node scripts/test-prompt-search-debounce.mjs
+      - name: Test AI tool prompt filtering
+        run: node scripts/test-ai-tool-filter.mjs
       - name: Test heading contrast
         run: node scripts/test-heading-contrast.mjs
       - name: Test Gemini guide SEO and internal links

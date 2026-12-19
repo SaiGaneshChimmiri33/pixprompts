@@ -4,10 +4,10 @@
   var SUF = " Keep my face, features and the photo's original details unchanged. Aim for a natural, recognisable result; AI tools may still change some details.";
   var IC = { "Portraits": "✨", "Vintage": "📷", "Festival": "🪔", "Cinematic": "🎬", "Professional": "💼", "3D & toy": "🧸", "Art styles": "🎨", "Couples": "💞", "Quick fixes": "⚡", "Cricket Fans": "🏏", "Cricket Moments": "🏆", "Male Models": "👨", "Female Models": "👩", "Couple Prompts": "💞" };
   var grid = document.getElementById("grid"), chips = document.getElementById("chips"), count = document.getElementById("count");
-  var input = document.getElementById("q"), keep = document.getElementById("keepface");
+  var input = document.getElementById("q"), keep = document.getElementById("keepface"), toolFilter = document.getElementById("tool-filter");
   if (!grid) return;
 
-  var P = [], cats = ["All"], cur = "All", q = "", favoritesOnly = false;
+  var P = [], cats = ["All"], cur = "All", q = "", selectedTool = "All", favoritesOnly = false;
   var favoriteKey = "pixprompts-favorites-v1", favorites = {};
   try { favorites = JSON.parse(localStorage.getItem(favoriteKey) || "{}") || {}; } catch (e) { favorites = {}; }
   function saveFavorites() { try { localStorage.setItem(favoriteKey, JSON.stringify(favorites)); } catch (e) {} }
@@ -58,7 +58,7 @@
   function render() {
     var list = P.map(function (p, i) { return [p, i]; }).filter(function (x) {
       var p = x[0], t = (p.title + " " + p.category + " " + p.tools + " " + p.text).toLowerCase();
-      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p));
+      return (cur === "All" || p.category === cur) && (!q || t.indexOf(q) > -1) && (!favoritesOnly || isFavorite(p)) && (selectedTool === "All" || p.tools === "All tools" || p.tools.split(",").some(function (tool) { return tool.trim() === selectedTool; }));
     }).sort(function (a, b) { return (b[0].featured ? 1 : 0) - (a[0].featured ? 1 : 0); });
     note.textContent = NOTES[cur] || ""; note.hidden = !NOTES[cur];
     count.textContent = list.length + (list.length === 1 ? " prompt" : " prompts");
@@ -129,6 +129,7 @@
   var favoritesToggle = document.getElementById("favorites-toggle");
   if (favoritesToggle) favoritesToggle.addEventListener("click", function () { favoritesOnly = !favoritesOnly; render(); });
   chips.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.c; drawChips(); render(); });
+  if (toolFilter) toolFilter.addEventListener("change", function () { selectedTool = toolFilter.value; render(); });
   var searchTimer;
   input.addEventListener("input", function (e) {
     q = e.target.value.trim().toLowerCase();
