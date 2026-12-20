@@ -18,7 +18,7 @@ assert.doesNotMatch(homepage, /action="\/api\/subscribe"|name="email"[^>]*type="
 assert.doesNotMatch(homepage, /Unsubscribe anytime|every week/i, "Signup copy must not promise unavailable email behavior.");
 assert.match(privacy, /up to 180 days/i, "Privacy policy must disclose contact message retention.");
 assert.match(privacy, /do not currently offer email newsletter signup/i, "Privacy policy must accurately state that newsletter signup is inactive.");
-assert.match(privacy, /request deletion/i, "Privacy policy must explain deletion requests.");
+assert.match(privacy, /personal-data requests/i, "Privacy policy must explain how users can make personal-data requests.");
 for (const [name, page] of Object.entries({contact:contactPage,privacy,terms,disclaimer,affiliate})) {
   assert.doesNotMatch(page, /adsbygoogle\.js/, "AdSense loader must not appear on " + name + " page.");
 }
