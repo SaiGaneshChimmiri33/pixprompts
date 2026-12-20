@@ -1,6 +1,16 @@
 // Shared site interactions and privacy-first Google Analytics consent.
 (function () {
   var nav = document.querySelector(".nav"), btn = document.querySelector(".burger");
+  if (nav) {
+    var menu = nav.querySelector(".menu");
+    if (menu && !menu.querySelector('a[href="/login"]')) {
+      var accountLink = document.createElement("a");
+      accountLink.href = "/login";
+      accountLink.textContent = "Log in";
+      menu.appendChild(accountLink);
+    }
+  }
+
   if (nav && btn) {
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
