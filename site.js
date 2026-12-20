@@ -14,9 +14,11 @@
     return '<svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (iconPaths[name] || iconPaths.prompts) + '</svg>';
   }
   function iconForLink(link) {
-    var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
+    var href = link.getAttribute("href") || "";
+    var path = href.split(/[?#]/)[0];
+    // Check the prompt anchor before the root path: /#prompts also has path "/".
+    if (href === "/#prompts" || href === "#prompts" || path === "/prompts") return "prompts";
     if (path === "/") return "home";
-    if (path === "/#prompts" || path === "/prompts") return "prompts";
     if (path === "/guides") return "guides";
     if (path === "/blog") return "blog";
     if (path === "/about") return "about";
