@@ -17,7 +17,7 @@ assert.match(subscribeApi, /rateLimit\(request/, "Newsletter endpoint must retai
 assert.doesNotMatch(homepage, /action="\/api\/subscribe"|name="email"[^>]*type="email"/i, "Homepage must not collect newsletter signups until automated delivery is active.");
 assert.doesNotMatch(homepage, /Unsubscribe anytime|every week/i, "Signup copy must not promise unavailable email behavior.");
 assert.match(privacy, /up to 180 days/i, "Privacy policy must disclose contact message retention.");
-assert.match(privacy, /no automated newsletter emails are sent/i, "Privacy policy must disclose current email behavior.");
+assert.match(privacy, /do not currently offer email newsletter signup/i, "Privacy policy must accurately state that newsletter signup is inactive.");
 assert.match(privacy, /request deletion/i, "Privacy policy must explain deletion requests.");
 for (const [name, page] of Object.entries({contact:contactPage,privacy,terms,disclaimer,affiliate})) {
   assert.doesNotMatch(page, /adsbygoogle\.js/, "AdSense loader must not appear on " + name + " page.");
