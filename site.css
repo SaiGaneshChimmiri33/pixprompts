@@ -520,3 +520,14 @@ body{line-height:1.6}
 .dialog-details{display:grid;gap:5px;margin:0 0 14px;color:var(--mute);font-size:.84rem}
 .dialog-details p{margin:0}
 .dialog-tips{margin:12px 0 0;padding:12px 14px;background:var(--paper);border-radius:12px;color:var(--body);font-size:.86rem}
+
+
+/* Accessible inline icons in the primary navigation. */
+.menu a{display:inline-flex;align-items:center;gap:8px}
+.menu .nav-icon{flex:none;opacity:.78;transition:color .18s ease,opacity .18s ease}
+.menu a:hover .nav-icon,.menu a[aria-current="page"] .nav-icon{color:var(--orange-text);opacity:1}
+.menu .nav-label{display:inline-block}
+@media(max-width:860px){
+  .menu a{display:flex;align-items:center;gap:12px}
+  .menu .nav-icon{width:18px;height:18px}
+}
