@@ -3,11 +3,53 @@
   var nav = document.querySelector(".nav"), btn = document.querySelector(".burger");
   if (nav) {
     var menu = nav.querySelector(".menu");
-    if (menu && !menu.querySelector('a[href="/login"]')) {
+    if (menu && !menu.querySelector('a[href="/login"], a[href="/account"]')) {
       var accountLink = document.createElement("a");
       accountLink.href = "/login";
       accountLink.textContent = "Log in";
       menu.appendChild(accountLink);
+    }
+    var accountNavLink = menu && menu.querySelector('a[href="/login"], a[href="/account"]');
+    if (accountNavLink) {
+      function setAccountNav(signedIn) {
+        accountNavLink.href = signedIn ? "/account" : "/login";
+        accountNavLink.textContent = signedIn ? "My Account" : "Log in";
+        accountNavLink.setAttribute("aria-label", signedIn ? "My PixPrompts account" : "Log in to PixPrompts");
+      }
+      function loadAccountNavigation() {
+        fetch("/api/auth-config", { cache: "no-store" })
+          .then(function (response) {
+            if (!response.ok) throw new Error("Account configuration unavailable");
+            return response.json();
+          })
+          .then(function (config) {
+            if (!config || !config.url || !config.anonKey) return;
+            function connect() {
+              if (!window.supabase || !window.supabase.createClient) return;
+              var supabaseClient = window.supabase.createClient(config.url, config.anonKey, {
+                auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, flowType: "pkce" }
+              });
+              supabaseClient.auth.getSession().then(function (result) {
+                if (!result.error) setAccountNav(!!(result.data && result.data.session));
+              }).catch(function () {});
+              supabaseClient.auth.onAuthStateChange(function (_event, session) {
+                setAccountNav(!!session);
+              });
+            }
+            if (window.supabase && window.supabase.createClient) {
+              connect();
+              return;
+            }
+            var script = document.createElement("script");
+            script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+            script.async = true;
+            script.onload = connect;
+            script.onerror = function () {};
+            document.head.appendChild(script);
+          })
+          .catch(function () {});
+      }
+      loadAccountNavigation();
     }
   }
 
