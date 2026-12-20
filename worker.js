@@ -23,7 +23,13 @@ export default {
     const p = pathname.replace(/\/+$/, "") || "/";
     let response;
 
-    if (p === "/api/auth-config" && request.method === "GET") {\n      const configured = Boolean(env.PIXPROMPTS_SUPABASE_URL && env.PIXPROMPTS_SUPABASE_ANON_KEY);\n      response = new Response(JSON.stringify(configured ? { url: env.PIXPROMPTS_SUPABASE_URL, anonKey: env.PIXPROMPTS_SUPABASE_ANON_KEY } : { configured: false }), {\n        status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }\n      });\n    }\n    else if (p === "/api/prompts") response = await call(prompts, request, env, ctx);
+    if (p === "/api/auth-config" && request.method === "GET") {
+      const configured = Boolean(env.PIXPROMPTS_SUPABASE_URL && env.PIXPROMPTS_SUPABASE_ANON_KEY);
+      response = new Response(JSON.stringify(configured ? { url: env.PIXPROMPTS_SUPABASE_URL, anonKey: env.PIXPROMPTS_SUPABASE_ANON_KEY } : { configured: false }), {
+        status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      });
+    }
+    else if (p === "/api/prompts") response = await call(prompts, request, env, ctx);
     else if (p === "/api/contact") response = await call(contact, request, env, ctx);
     else if (p === "/api/subscribe") response = await call(subscribe, request, env, ctx);
     else if (p === "/api/inbox") response = await call(inbox, request, env, ctx);
