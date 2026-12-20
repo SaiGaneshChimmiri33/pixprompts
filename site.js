@@ -1,19 +1,52 @@
 // Shared site interactions and privacy-first Google Analytics consent.
 (function () {
   var nav = document.querySelector(".nav"), btn = document.querySelector(".burger");
+  var iconPaths = {
+    home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>',
+    prompts: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    guides: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h7"/>',
+    blog: '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    about: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+    contact: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    account: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>'
+  };
+  function iconMarkup(name) {
+    return '<svg class="nav-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (iconPaths[name] || iconPaths.prompts) + '</svg>';
+  }
+  function iconForLink(link) {
+    var path = (link.getAttribute("href") || "").split(/[?#]/)[0];
+    if (path === "/") return "home";
+    if (path === "/#prompts" || path === "/prompts") return "prompts";
+    if (path === "/guides") return "guides";
+    if (path === "/blog") return "blog";
+    if (path === "/about") return "about";
+    if (path === "/contact") return "contact";
+    if (path === "/login" || path === "/account") return "account";
+    return "";
+  }
+  function renderNavLink(link, label) {
+    var icon = iconForLink(link);
+    link.innerHTML = (icon ? iconMarkup(icon) : "") + '<span class="nav-label"></span>';
+    link.querySelector(".nav-label").textContent = label;
+  }
   if (nav) {
     var menu = nav.querySelector(".menu");
     if (menu && !menu.querySelector('a[href="/login"], a[href="/account"]')) {
       var accountLink = document.createElement("a");
       accountLink.href = "/login";
-      accountLink.textContent = "Log in";
       menu.appendChild(accountLink);
     }
     var accountNavLink = menu && menu.querySelector('a[href="/login"], a[href="/account"]');
+    if (menu) {
+      menu.querySelectorAll("a").forEach(function (link) {
+        var label = link.textContent.trim();
+        renderNavLink(link, label);
+      });
+    }
     if (accountNavLink) {
       function setAccountNav(signedIn) {
         accountNavLink.href = signedIn ? "/account" : "/login";
-        accountNavLink.textContent = signedIn ? "My Account" : "Log in";
+        renderNavLink(accountNavLink, signedIn ? "My Account" : "Log in");
         accountNavLink.setAttribute("aria-label", signedIn ? "My PixPrompts account" : "Log in to PixPrompts");
       }
       function loadAccountNavigation() {
